@@ -1,0 +1,33 @@
+# Central configuration for the English-only voice-clone detector pipeline.
+# To move between your laptop and a rented 24 GB GPU machine, update only this file.
+
+project:
+  name: english-voice-clone-detector
+  language: en
+  seed: 42
+  run_mode: sample  # "sample" (laptop testing) or "full" (rented GPU / full run)
+
+paths:
+  # Stored outside OneDrive on Windows so large audio files never sync to the cloud.
+  raw_data_dir: "C:/VoiceCloningData/raw"
+  processed_data_dir: "C:/VoiceCloningData/processed"
+  manifests_dir: "manifests"
+  logs_dir: "logs"
+
+audio:
+  sample_rate: 16000       # Hz (16 kHz)
+  channels: 1              # mono
+  sample_width_bits: 16    # 16-bit PCM WAV
+  segment_seconds: 4.0     # target clip duration in seconds
+  min_clip_seconds: 1.0    # drop segments shorter than this
+
+targets:
+  # Small sample count per dataset for local testing on laptop
+  sample_clips_per_dataset: 1000
+
+  # Approved Phase A full-run clip targets (finalized after Stage 2 inspection)
+  datasets:
+    audeter:
+      target_clips: 50000
+    speechfake:
+      target_clips: 100000

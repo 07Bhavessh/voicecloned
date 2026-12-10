@@ -1,0 +1,17 @@
+# Core audio & PyTorch stack
+torch
+torchaudio
+soundfile
+
+# Data handling & utilities
+pandas
+numpy
+tqdm
+pyyaml
+huggingface_hub
+
+# FFmpeg Python wrapper (system ffmpeg binary should also be installed on PATH)
+ffmpeg-python
+
+# Testing
+pytest
