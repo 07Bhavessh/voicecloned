@@ -1,0 +1,577 @@
+{
+  "step": "SpeechFake Step 3B \u2014 Split-Aware Physical Windowing",
+  "status": "complete_waiting_for_step4_approval",
+  "seed": 42,
+  "runtime_seconds": 321.68,
+  "parameters": {
+    "sample_rate": 16000,
+    "window_seconds": 2.0,
+    "window_samples": 32000,
+    "non_overlapping": true,
+    "max_windows_per_clip": 2,
+    "zero_padding": false,
+    "silence_threshold_dBFS": -50.0,
+    "symmetric_edge_pad_ms": 50,
+    "target_active_rms_dBFS": -23.0,
+    "peak_ceiling_dBFS": -1.0,
+    "subtype": "PCM_16"
+  },
+  "summary_counts": {
+    "source_clips_input": 40000,
+    "source_clips_yielding_windows": 33664,
+    "source_clips_excluded_total": 6336,
+    "excluded_by_reason": {
+      "post_trim_short_lt_2.0s": 6336,
+      "window_1_near_silent_lt_-50dBFS": 13
+    },
+    "excluded_by_label": {
+      "fake": 5350,
+      "real": 999
+    },
+    "all_valid_windows": {
+      "total": 53450,
+      "train_real": 21963,
+      "train_fake": 15013,
+      "val_real": 9574,
+      "val_fake": 6900
+    },
+    "balanced_windows": {
+      "total": 35962,
+      "train_real": 12213,
+      "train_fake": 12213,
+      "val_real": 5768,
+      "val_fake": 5768
+    }
+  },
+  "duration_and_normalization_stats": {
+    "surviving_clips_trimmed_duration_percentiles": {
+      "min": 2.0,
+      "p5": 2.23,
+      "p25": 3.16,
+      "p50": 4.52,
+      "p75": 6.426,
+      "p95": 11.0485,
+      "max": 86.6509
+    },
+    "window_active_rms_db": {
+      "mean": -22.9835,
+      "median": -22.974,
+      "min": -41.739,
+      "max": -18.016
+    },
+    "window_peak_limited_count": 717,
+    "window_peak_amp_max": 0.89124
+  },
+  "independent_bin_balancing": {
+    "train": {
+      "2-3s": {
+        "real_unbalanced_windows": 1788,
+        "fake_unbalanced_windows": 2987,
+        "balanced_each_class": 1788,
+        "balanced_total_bin": 3576
+      },
+      "3-4s": {
+        "real_unbalanced_windows": 2408,
+        "fake_unbalanced_windows": 1694,
+        "balanced_each_class": 1694,
+        "balanced_total_bin": 3388
+      },
+      "4-6s": {
+        "real_unbalanced_windows": 9738,
+        "fake_unbalanced_windows": 3996,
+        "balanced_each_class": 3996,
+        "balanced_total_bin": 7992
+      },
+      "6-10s": {
+        "real_unbalanced_windows": 7267,
+        "fake_unbalanced_windows": 3973,
+        "balanced_each_class": 3973,
+        "balanced_total_bin": 7946
+      },
+      "10s+": {
+        "real_unbalanced_windows": 762,
+        "fake_unbalanced_windows": 2363,
+        "balanced_each_class": 762,
+        "balanced_total_bin": 1524
+      }
+    },
+    "val": {
+      "2-3s": {
+        "real_unbalanced_windows": 988,
+        "fake_unbalanced_windows": 1562,
+        "balanced_each_class": 988,
+        "balanced_total_bin": 1976
+      },
+      "3-4s": {
+        "real_unbalanced_windows": 1292,
+        "fake_unbalanced_windows": 1146,
+        "balanced_each_class": 1146,
+        "balanced_total_bin": 2292
+      },
+      "4-6s": {
+        "real_unbalanced_windows": 4134,
+        "fake_unbalanced_windows": 1764,
+        "balanced_each_class": 1764,
+        "balanced_total_bin": 3528
+      },
+      "6-10s": {
+        "real_unbalanced_windows": 2842,
+        "fake_unbalanced_windows": 1552,
+        "balanced_each_class": 1552,
+        "balanced_total_bin": 3104
+      },
+      "10s+": {
+        "real_unbalanced_windows": 318,
+        "fake_unbalanced_windows": 876,
+        "balanced_each_class": 318,
+        "balanced_total_bin": 636
+      }
+    }
+  },
+  "stream_selection_rates": [
+    {
+      "stream": "NV|BigVGAN",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 603,
+      "clip_survival_rate_pct": 90.4,
+      "unbalanced_windows_total": 861,
+      "unbalanced_train_windows": 397,
+      "unbalanced_val_windows": 464,
+      "balanced_source_clips_used": 512,
+      "balanced_windows_total": 726,
+      "balanced_train_windows": 323,
+      "balanced_val_windows": 403
+    },
+    {
+      "stream": "NV|FastDiff",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 423,
+      "clip_survival_rate_pct": 63.42,
+      "unbalanced_windows_total": 621,
+      "unbalanced_train_windows": 342,
+      "unbalanced_val_windows": 279,
+      "balanced_source_clips_used": 341,
+      "balanced_windows_total": 494,
+      "balanced_train_windows": 266,
+      "balanced_val_windows": 228
+    },
+    {
+      "stream": "NV|FullBandMelGAN",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 470,
+      "clip_survival_rate_pct": 70.46,
+      "unbalanced_windows_total": 693,
+      "unbalanced_train_windows": 335,
+      "unbalanced_val_windows": 358,
+      "balanced_source_clips_used": 391,
+      "balanced_windows_total": 570,
+      "balanced_train_windows": 267,
+      "balanced_val_windows": 303
+    },
+    {
+      "stream": "NV|HifiGAN",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 510,
+      "clip_survival_rate_pct": 76.46,
+      "unbalanced_windows_total": 740,
+      "unbalanced_train_windows": 400,
+      "unbalanced_val_windows": 340,
+      "balanced_source_clips_used": 417,
+      "balanced_windows_total": 599,
+      "balanced_train_windows": 322,
+      "balanced_val_windows": 277
+    },
+    {
+      "stream": "NV|MelGAN",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 520,
+      "clip_survival_rate_pct": 77.96,
+      "unbalanced_windows_total": 760,
+      "unbalanced_train_windows": 359,
+      "unbalanced_val_windows": 401,
+      "balanced_source_clips_used": 436,
+      "balanced_windows_total": 634,
+      "balanced_train_windows": 288,
+      "balanced_val_windows": 346
+    },
+    {
+      "stream": "NV|ParallelWaveGAN",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 538,
+      "clip_survival_rate_pct": 80.66,
+      "unbalanced_windows_total": 768,
+      "unbalanced_train_windows": 398,
+      "unbalanced_val_windows": 370,
+      "balanced_source_clips_used": 457,
+      "balanced_windows_total": 651,
+      "balanced_train_windows": 334,
+      "balanced_val_windows": 317
+    },
+    {
+      "stream": "NV|StyleMelGAN",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 549,
+      "clip_survival_rate_pct": 82.31,
+      "unbalanced_windows_total": 911,
+      "unbalanced_train_windows": 491,
+      "unbalanced_val_windows": 420,
+      "balanced_source_clips_used": 461,
+      "balanced_windows_total": 739,
+      "balanced_train_windows": 390,
+      "balanced_val_windows": 349
+    },
+    {
+      "stream": "NV|WaveGlow",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 460,
+      "clip_survival_rate_pct": 68.97,
+      "unbalanced_windows_total": 665,
+      "unbalanced_train_windows": 316,
+      "unbalanced_val_windows": 349,
+      "balanced_source_clips_used": 372,
+      "balanced_windows_total": 533,
+      "balanced_train_windows": 244,
+      "balanced_val_windows": 289
+    },
+    {
+      "stream": "REAL|CommonVoice",
+      "source_clips": 14000,
+      "surviving_source_clips_ge_2s": 13615,
+      "clip_survival_rate_pct": 97.25,
+      "unbalanced_windows_total": 23620,
+      "unbalanced_train_windows": 17324,
+      "unbalanced_val_windows": 6296,
+      "balanced_source_clips_used": 10205,
+      "balanced_windows_total": 12533,
+      "balanced_train_windows": 9108,
+      "balanced_val_windows": 3425
+    },
+    {
+      "stream": "REAL|LibriTTS",
+      "source_clips": 3000,
+      "surviving_source_clips_ge_2s": 2512,
+      "clip_survival_rate_pct": 83.73,
+      "unbalanced_windows_total": 4205,
+      "unbalanced_train_windows": 2810,
+      "unbalanced_val_windows": 1395,
+      "balanced_source_clips_used": 2103,
+      "balanced_windows_total": 2867,
+      "balanced_train_windows": 1889,
+      "balanced_val_windows": 978
+    },
+    {
+      "stream": "REAL|VCTK",
+      "source_clips": 3000,
+      "surviving_source_clips_ge_2s": 2885,
+      "clip_survival_rate_pct": 96.17,
+      "unbalanced_windows_total": 3712,
+      "unbalanced_train_windows": 1829,
+      "unbalanced_val_windows": 1883,
+      "balanced_source_clips_used": 2406,
+      "balanced_windows_total": 2581,
+      "balanced_train_windows": 1216,
+      "balanced_val_windows": 1365
+    },
+    {
+      "stream": "TTS|ChatTTS",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 667,
+      "clip_survival_rate_pct": 100.0,
+      "unbalanced_windows_total": 1274,
+      "unbalanced_train_windows": 1113,
+      "unbalanced_val_windows": 161,
+      "balanced_source_clips_used": 534,
+      "balanced_windows_total": 879,
+      "balanced_train_windows": 770,
+      "balanced_val_windows": 109
+    },
+    {
+      "stream": "TTS|CosyVoice",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 420,
+      "clip_survival_rate_pct": 62.97,
+      "unbalanced_windows_total": 610,
+      "unbalanced_train_windows": 548,
+      "unbalanced_val_windows": 62,
+      "balanced_source_clips_used": 336,
+      "balanced_windows_total": 483,
+      "balanced_train_windows": 433,
+      "balanced_val_windows": 50
+    },
+    {
+      "stream": "TTS|DiffGANTTS",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 611,
+      "clip_survival_rate_pct": 91.6,
+      "unbalanced_windows_total": 943,
+      "unbalanced_train_windows": 842,
+      "unbalanced_val_windows": 101,
+      "balanced_source_clips_used": 507,
+      "balanced_windows_total": 839,
+      "balanced_train_windows": 748,
+      "balanced_val_windows": 91
+    },
+    {
+      "stream": "TTS|FastSpeech2",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 270,
+      "clip_survival_rate_pct": 40.48,
+      "unbalanced_windows_total": 367,
+      "unbalanced_train_windows": 320,
+      "unbalanced_val_windows": 47,
+      "balanced_source_clips_used": 213,
+      "balanced_windows_total": 304,
+      "balanced_train_windows": 264,
+      "balanced_val_windows": 40
+    },
+    {
+      "stream": "TTS|FireRedTTS",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 656,
+      "clip_survival_rate_pct": 98.35,
+      "unbalanced_windows_total": 953,
+      "unbalanced_train_windows": 0,
+      "unbalanced_val_windows": 953,
+      "balanced_source_clips_used": 590,
+      "balanced_windows_total": 841,
+      "balanced_train_windows": 0,
+      "balanced_val_windows": 841
+    },
+    {
+      "stream": "TTS|FishSpeech",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 452,
+      "clip_survival_rate_pct": 67.77,
+      "unbalanced_windows_total": 650,
+      "unbalanced_train_windows": 558,
+      "unbalanced_val_windows": 92,
+      "balanced_source_clips_used": 370,
+      "balanced_windows_total": 521,
+      "balanced_train_windows": 445,
+      "balanced_val_windows": 76
+    },
+    {
+      "stream": "TTS|GlowTTS",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 452,
+      "clip_survival_rate_pct": 67.77,
+      "unbalanced_windows_total": 656,
+      "unbalanced_train_windows": 610,
+      "unbalanced_val_windows": 46,
+      "balanced_source_clips_used": 373,
+      "balanced_windows_total": 541,
+      "balanced_train_windows": 504,
+      "balanced_val_windows": 37
+    },
+    {
+      "stream": "TTS|MeloTTS",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 412,
+      "clip_survival_rate_pct": 61.77,
+      "unbalanced_windows_total": 602,
+      "unbalanced_train_windows": 547,
+      "unbalanced_val_windows": 55,
+      "balanced_source_clips_used": 339,
+      "balanced_windows_total": 497,
+      "balanced_train_windows": 455,
+      "balanced_val_windows": 42
+    },
+    {
+      "stream": "TTS|ParlerTTS",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 395,
+      "clip_survival_rate_pct": 59.22,
+      "unbalanced_windows_total": 524,
+      "unbalanced_train_windows": 476,
+      "unbalanced_val_windows": 48,
+      "balanced_source_clips_used": 303,
+      "balanced_windows_total": 410,
+      "balanced_train_windows": 374,
+      "balanced_val_windows": 36
+    },
+    {
+      "stream": "TTS|PortaSpeech",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 259,
+      "clip_survival_rate_pct": 38.83,
+      "unbalanced_windows_total": 342,
+      "unbalanced_train_windows": 298,
+      "unbalanced_val_windows": 44,
+      "balanced_source_clips_used": 221,
+      "balanced_windows_total": 303,
+      "balanced_train_windows": 264,
+      "balanced_val_windows": 39
+    },
+    {
+      "stream": "TTS|ProDiffTTS",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 482,
+      "clip_survival_rate_pct": 72.26,
+      "unbalanced_windows_total": 713,
+      "unbalanced_train_windows": 625,
+      "unbalanced_val_windows": 88,
+      "balanced_source_clips_used": 391,
+      "balanced_windows_total": 562,
+      "balanced_train_windows": 493,
+      "balanced_val_windows": 69
+    },
+    {
+      "stream": "TTS|StyleTTS2",
+      "source_clips": 667,
+      "surviving_source_clips_ge_2s": 381,
+      "clip_survival_rate_pct": 57.12,
+      "unbalanced_windows_total": 511,
+      "unbalanced_train_windows": 456,
+      "unbalanced_val_windows": 55,
+      "balanced_source_clips_used": 306,
+      "balanced_windows_total": 420,
+      "balanced_train_windows": 373,
+      "balanced_val_windows": 47
+    },
+    {
+      "stream": "TTS|Tacotron2",
+      "source_clips": 666,
+      "surviving_source_clips_ge_2s": 424,
+      "clip_survival_rate_pct": 63.66,
+      "unbalanced_windows_total": 589,
+      "unbalanced_train_windows": 532,
+      "unbalanced_val_windows": 57,
+      "balanced_source_clips_used": 341,
+      "balanced_windows_total": 481,
+      "balanced_train_windows": 435,
+      "balanced_val_windows": 46
+    },
+    {
+      "stream": "TTS|Tortoise",
+      "source_clips": 666,
+      "surviving_source_clips_ge_2s": 530,
+      "clip_survival_rate_pct": 79.58,
+      "unbalanced_windows_total": 798,
+      "unbalanced_train_windows": 749,
+      "unbalanced_val_windows": 49,
+      "balanced_source_clips_used": 437,
+      "balanced_windows_total": 644,
+      "balanced_train_windows": 599,
+      "balanced_val_windows": 45
+    },
+    {
+      "stream": "TTS|WaveNet",
+      "source_clips": 666,
+      "surviving_source_clips_ge_2s": 391,
+      "clip_survival_rate_pct": 58.71,
+      "unbalanced_windows_total": 564,
+      "unbalanced_train_windows": 485,
+      "unbalanced_val_windows": 79,
+      "balanced_source_clips_used": 313,
+      "balanced_windows_total": 454,
+      "balanced_train_windows": 391,
+      "balanced_val_windows": 63
+    },
+    {
+      "stream": "VC|CosyVoice",
+      "source_clips": 666,
+      "surviving_source_clips_ge_2s": 607,
+      "clip_survival_rate_pct": 91.14,
+      "unbalanced_windows_total": 953,
+      "unbalanced_train_windows": 567,
+      "unbalanced_val_windows": 386,
+      "balanced_source_clips_used": 528,
+      "balanced_windows_total": 819,
+      "balanced_train_windows": 481,
+      "balanced_val_windows": 338
+    },
+    {
+      "stream": "VC|FishSpeech",
+      "source_clips": 666,
+      "surviving_source_clips_ge_2s": 551,
+      "clip_survival_rate_pct": 82.73,
+      "unbalanced_windows_total": 848,
+      "unbalanced_train_windows": 459,
+      "unbalanced_val_windows": 389,
+      "balanced_source_clips_used": 450,
+      "balanced_windows_total": 663,
+      "balanced_train_windows": 366,
+      "balanced_val_windows": 297
+    },
+    {
+      "stream": "VC|GPTSoVITS",
+      "source_clips": 666,
+      "surviving_source_clips_ge_2s": 422,
+      "clip_survival_rate_pct": 63.36,
+      "unbalanced_windows_total": 592,
+      "unbalanced_train_windows": 357,
+      "unbalanced_val_windows": 235,
+      "balanced_source_clips_used": 338,
+      "balanced_windows_total": 474,
+      "balanced_train_windows": 285,
+      "balanced_val_windows": 189
+    },
+    {
+      "stream": "VC|OpenVoice",
+      "source_clips": 666,
+      "surviving_source_clips_ge_2s": 474,
+      "clip_survival_rate_pct": 71.17,
+      "unbalanced_windows_total": 675,
+      "unbalanced_train_windows": 389,
+      "unbalanced_val_windows": 286,
+      "balanced_source_clips_used": 388,
+      "balanced_windows_total": 553,
+      "balanced_train_windows": 309,
+      "balanced_val_windows": 244
+    },
+    {
+      "stream": "VC|OpenVoiceTTS",
+      "source_clips": 666,
+      "surviving_source_clips_ge_2s": 488,
+      "clip_survival_rate_pct": 73.27,
+      "unbalanced_windows_total": 746,
+      "unbalanced_train_windows": 464,
+      "unbalanced_val_windows": 282,
+      "balanced_source_clips_used": 377,
+      "balanced_windows_total": 534,
+      "balanced_train_windows": 327,
+      "balanced_val_windows": 207
+    },
+    {
+      "stream": "VC|SeedVC",
+      "source_clips": 666,
+      "surviving_source_clips_ge_2s": 655,
+      "clip_survival_rate_pct": 98.35,
+      "unbalanced_windows_total": 1128,
+      "unbalanced_train_windows": 1128,
+      "unbalanced_val_windows": 0,
+      "balanced_source_clips_used": 629,
+      "balanced_windows_total": 1099,
+      "balanced_train_windows": 1099,
+      "balanced_val_windows": 0
+    },
+    {
+      "stream": "VC|StarGAN",
+      "source_clips": 666,
+      "surviving_source_clips_ge_2s": 580,
+      "clip_survival_rate_pct": 87.09,
+      "unbalanced_windows_total": 856,
+      "unbalanced_train_windows": 452,
+      "unbalanced_val_windows": 404,
+      "balanced_source_clips_used": 488,
+      "balanced_windows_total": 714,
+      "balanced_train_windows": 364,
+      "balanced_val_windows": 350
+    }
+  ],
+  "disk_usage": {
+    "windows_dir": "C:\\VoiceCloningData\\processed\\speechfake_step3_windows",
+    "wav_files_written": 53450,
+    "total_bytes": 3423151800,
+    "total_mb": 3264.57,
+    "total_gb": 3.188
+  },
+  "outputs": {
+    "all_windows_manifest_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step3b_all_windows_manifest.csv",
+    "balanced_manifest_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step3b_balanced_manifest.csv",
+    "val_unbalanced_manifest_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step3b_val_unbalanced_manifest.csv",
+    "val_balanced_manifest_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step3b_val_balanced_manifest.csv",
+    "excluded_short_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step3b_excluded_short.csv",
+    "log_path": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\logs\\speechfake_step3b_windowing_20261211_042827.log"
+  }
+}

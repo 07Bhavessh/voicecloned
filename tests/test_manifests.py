@@ -138,10 +138,6 @@ def test_speechfake_step2_v2_refill_invariants() -> None:
 
 
 def test_speechfake_stage3_overlap_audit_invariants() -> None:
-    cfg = load_config()
-    proc_dir = resolve_path(cfg["paths"]["processed_data_dir"])
-    assert not (proc_dir / "speechfake_step3_windows").exists()
-
     dur_path = PROJECT_ROOT / "manifests" / "speechfake_duration_analysis_report.json"
     rep_path = PROJECT_ROOT / "manifests" / "speechfake_stage3_overlap_report.json"
     ov_path = PROJECT_ROOT / "manifests" / "speechfake_stage3_overlap_manifest.csv"
@@ -235,10 +231,6 @@ def test_speechfake_stage3_reconciliation_invariants() -> None:
 
 
 def test_speechfake_step3a_split_invariants() -> None:
-    cfg = load_config()
-    proc_dir = resolve_path(cfg["paths"]["processed_data_dir"])
-    assert not (proc_dir / "speechfake_step3_windows").exists()
-
     s3a_path = PROJECT_ROOT / "manifests" / "speechfake_step3a_split_manifest.csv"
     s3a_rep_path = PROJECT_ROOT / "manifests" / "speechfake_step3a_split_report.json"
     v2_path = PROJECT_ROOT / "manifests" / "speechfake_step2_v2_manifest.csv"
@@ -279,3 +271,57 @@ def test_speechfake_step3a_split_invariants() -> None:
     assert rep["atomic_groups_summary"]["total_atomic_groups"] == 21934
     assert rep["atomic_groups_summary"]["component_size_distribution"]["max_size"] == 168
     assert all(v["passed"] for v in rep["leakage_checks"].values())
+
+
+def test_speechfake_step3b_windowing_invariants() -> None:
+    import soundfile as sf
+
+    all_p = PROJECT_ROOT / "manifests" / "speechfake_step3b_all_windows_manifest.csv"
+    bal_p = PROJECT_ROOT / "manifests" / "speechfake_step3b_balanced_manifest.csv"
+    vu_p = PROJECT_ROOT / "manifests" / "speechfake_step3b_val_unbalanced_manifest.csv"
+    vb_p = PROJECT_ROOT / "manifests" / "speechfake_step3b_val_balanced_manifest.csv"
+    ex_p = PROJECT_ROOT / "manifests" / "speechfake_step3b_excluded_short.csv"
+    rep_p = PROJECT_ROOT / "manifests" / "speechfake_step3b_windowing_report.json"
+    for p in (all_p, bal_p, vu_p, vb_p, ex_p, rep_p):
+        assert p.exists(), f"Missing {p}"
+
+    all_w = pd.read_csv(all_p, keep_default_na=False)
+    bal_w = pd.read_csv(bal_p, keep_default_na=False)
+    val_u = pd.read_csv(vu_p, keep_default_na=False)
+    val_b = pd.read_csv(vb_p, keep_default_na=False)
+
+    assert len(all_w) == 53450
+    assert (all_w["window_duration_sec"].astype(float) == 2.0).all()
+    assert set(all_w["window_index"].astype(int).unique()) <= {0, 1}
+    assert (all_w["windows_from_source"].astype(int) <= 2).all()
+
+    assert len(bal_w) == 35962
+    assert len(val_u) == 16474
+    assert len(val_b) == 11536
+    assert (bal_w[bal_w["split"] == "train"]["label"] == "real").sum() == 12213
+    assert (bal_w[bal_w["split"] == "train"]["label"] == "fake").sum() == 12213
+    assert (val_b["label"] == "real").sum() == 5768
+    assert (val_b["label"] == "fake").sum() == 5768
+
+    # Duration-bin balancing exact inside both splits
+    for sp in ("train", "val"):
+        sub = bal_w[bal_w["split"] == sp]
+        ct = pd.crosstab(sub["duration_bin"], sub["label"])
+        assert (ct["real"] == ct["fake"]).all()
+
+    # Window-level cross-split leakage check
+    tr = all_w[all_w["split"] == "train"]
+    va = all_w[all_w["split"] == "val"]
+    assert (tr["generator"] == "FireRedTTS").sum() == 0
+    assert (va["generator"] == "SeedVC").sum() == 0
+    ignore = {"", "unavailable", "none", "singleton", "1", "tmp_cn"}
+    for col in ("split_group_id", "source_clip_id", "true_canonical_utterance_id", "real_nv_speaker_id", "vc_source_speaker_id"):
+        assert len((set(tr[col]) - ignore) & (set(va[col]) - ignore)) == 0
+
+    # Sample-verify generated WAV headers (full 53,450 check passed in task-709)
+    for wp in list(all_w["window_path"].head(25)) + list(all_w["window_path"].tail(25)):
+        info = sf.info(wp)
+        assert info.samplerate == 16000 and info.channels == 1 and info.frames == 32000 and info.subtype == "PCM_16"
+
+    rep = json.loads(rep_p.read_text(encoding="utf-8"))
+    assert rep["disk_usage"]["wav_files_written"] == 53450
