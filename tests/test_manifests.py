@@ -184,3 +184,51 @@ def test_speechfake_stage3_overlap_audit_invariants() -> None:
     assert rep["seedvc_source_and_target_audit"]["seedvc_source_utterances_also_in_real_commonvoice_40k"] == 170
     assert rep["canonical_utterance_and_step2_ndg_reconciliation"]["stage3_true_canonical_multi_member_groups"] == 3995
     assert rep["canonical_utterance_and_step2_ndg_reconciliation"]["stage3_utterance_groups_missed_by_step2_ndg"] == 686
+
+
+def test_speechfake_stage3_reconciliation_invariants() -> None:
+    rec_path = PROJECT_ROOT / "manifests" / "speechfake_stage3_reconciliation_report.json"
+    assert rec_path.exists(), f"Missing {rec_path}"
+    rec = json.loads(rec_path.read_text(encoding="utf-8"))
+
+    pf = rec["preserved_files_verified"]
+    assert pf["step2_v2_manifest_rows"] == 40000
+    assert pf["stage3_overlap_manifest_rows"] == 40000
+    assert pf["exact_row_alignment"] is True
+    assert pf["duplicate_csv_rel_path_count"] == 0
+
+    i1 = rec["issue_1_real_fake_speaker_overlap"]
+    assert i1["unique_speaker_counts"]["union_unique_real_fake_acoustic_human"] == 341
+    assert i1["pairwise_and_triple_intersections"]["inclusion_exclusion_check"] == 341
+    assert i1["mutually_exclusive_partition_of_341"]["sum_check"] == 341
+
+    i2 = rec["issue_2_genuine_human_population"]["reconciled_totals"]
+    assert (
+        i2["fake_nv"]
+        + i2["fake_vc_zero_shot_5_streams"]
+        + i2["fake_vc_stargan"]
+        + i2["fake_vc_seedvc_target_known_source_unavailable"]
+        == 9998
+    )
+    assert i2["fake_total"] == 20000 and i2["real_total"] == 20000 and i2["grand_total_reconciled"] == 40000
+
+    i3 = rec["issue_3_cross_generator_stream_pairs"]
+    assert i3["reconciled_sum_475"] == 475
+    assert len(i3["missing_15_speaker_only_pairs"]) == 15
+    assert i3["mutually_exclusive_3x3_matrix"]["REAL-FAKE"]["subtotal"] == 59
+    assert i3["mutually_exclusive_3x3_matrix"]["FAKE-FAKE"]["subtotal"] == 416
+
+    i4 = rec["issue_4_canonical_utterance_reconciliation"]
+    ev = i4["exact_evolution_from_3312_to_3995"]
+    assert ev["step2_multi_ids_reconciled_check"] == 3312
+    assert ev["stage3_true_canonical_groups_reconciled_check"] == 3995
+    assert ev["step2_ndg_count_zero_groups"] == 686
+    assert ev["invalid_merges_verified_zero"] == 0
+    assert i4["vc_target_ref_audit"]["total_pair_edges_1455"] == 1455
+
+    i5 = rec["issue_5_separate_relationship_graphs"]["separate_graphs"]
+    assert i5["graph_1_canonical_source_utterance"]["largest_component_size"] == 5
+    assert i5["graph_2_acoustic_human_speaker_single_source_real_nv"]["largest_component_size"] == 106
+    assert i5["graph_3_vc_source_speaker_identity"]["largest_component_size"] == 49
+    assert i5["graph_4_vc_target_speaker_identity"]["largest_component_size"] == 864
+    assert i5["graph_5_tts_text_origin_speaker_not_acoustic"]["largest_component_size"] == 77
