@@ -1,0 +1,756 @@
+{
+  "dataset": "speechfake",
+  "manifest_rows": 40000,
+  "full_manifest_summary": {
+    "by_label": {
+      "fake": {
+        "count": 20000,
+        "sample_rates": {
+          "16000": 20000
+        },
+        "subtypes": {
+          "PCM_16": 20000
+        },
+        "original_duration": {
+          "mean": 4.6892,
+          "median": 3.2508,
+          "p95": 12.32
+        },
+        "rms_db": {
+          "mean": -23.7199,
+          "median": -23.92,
+          "p95": -16.0695
+        },
+        "peak_amp": {
+          "mean": 0.5798,
+          "median": 0.5374,
+          "p95": 1.0
+        }
+      },
+      "real": {
+        "count": 20000,
+        "sample_rates": {
+          "16000": 20000
+        },
+        "subtypes": {
+          "PCM_16": 20000
+        },
+        "original_duration": {
+          "mean": 5.6404,
+          "median": 5.4684,
+          "p95": 9.432
+        },
+        "rms_db": {
+          "mean": -24.6799,
+          "median": -23.74,
+          "p95": -16.49
+        },
+        "peak_amp": {
+          "mean": 0.5809,
+          "median": 0.5993,
+          "p95": 0.9426
+        }
+      }
+    },
+    "by_corpus": {
+      "BD": {
+        "count": 20000,
+        "sample_rates": {
+          "16000": 20000
+        },
+        "subtypes": {
+          "PCM_16": 20000
+        },
+        "original_duration": {
+          "mean": 4.6892,
+          "median": 3.2508,
+          "p95": 12.32
+        },
+        "rms_db": {
+          "mean": -23.7199,
+          "median": -23.92,
+          "p95": -16.0695
+        },
+        "peak_amp": {
+          "mean": 0.5798,
+          "median": 0.5374,
+          "p95": 1.0
+        }
+      },
+      "CommonVoice": {
+        "count": 14000,
+        "sample_rates": {
+          "16000": 14000
+        },
+        "subtypes": {
+          "PCM_16": 14000
+        },
+        "original_duration": {
+          "mean": 6.0782,
+          "median": 5.976,
+          "p95": 9.144
+        },
+        "rms_db": {
+          "mean": -24.3754,
+          "median": -22.455,
+          "p95": -15.79
+        },
+        "peak_amp": {
+          "mean": 0.6184,
+          "median": 0.7023,
+          "p95": 0.9564
+        }
+      },
+      "LibriTTS": {
+        "count": 3000,
+        "sample_rates": {
+          "16000": 3000
+        },
+        "subtypes": {
+          "PCM_16": 3000
+        },
+        "original_duration": {
+          "mean": 5.6562,
+          "median": 4.375,
+          "p95": 15.031
+        },
+        "rms_db": {
+          "mean": -24.2824,
+          "median": -24.04,
+          "p95": -19.6095
+        },
+        "peak_amp": {
+          "mean": 0.5159,
+          "median": 0.4937,
+          "p95": 0.8384
+        }
+      },
+      "VCTK": {
+        "count": 3000,
+        "sample_rates": {
+          "16000": 3000
+        },
+        "subtypes": {
+          "PCM_16": 3000
+        },
+        "original_duration": {
+          "mean": 3.5816,
+          "median": 3.3331,
+          "p95": 5.9739
+        },
+        "rms_db": {
+          "mean": -26.4987,
+          "median": -26.1,
+          "p95": -22.0195
+        },
+        "peak_amp": {
+          "mean": 0.4709,
+          "median": 0.4479,
+          "p95": 0.827
+        }
+      }
+    },
+    "by_generator_type": {
+      "NV": {
+        "count": 5336,
+        "sample_rates": {
+          "16000": 5336
+        },
+        "subtypes": {
+          "PCM_16": 5336
+        },
+        "original_duration": {
+          "mean": 4.6269,
+          "median": 3.5062,
+          "p95": 12.115
+        },
+        "rms_db": {
+          "mean": -24.9484,
+          "median": -25.06,
+          "p95": -18.61
+        },
+        "peak_amp": {
+          "mean": 0.5658,
+          "median": 0.5222,
+          "p95": 0.9991
+        }
+      },
+      "TTS": {
+        "count": 10002,
+        "sample_rates": {
+          "16000": 10002
+        },
+        "subtypes": {
+          "PCM_16": 10002
+        },
+        "original_duration": {
+          "mean": 4.2755,
+          "median": 2.8693,
+          "p95": 11.7527
+        },
+        "rms_db": {
+          "mean": -22.2717,
+          "median": -21.98,
+          "p95": -14.7105
+        },
+        "peak_amp": {
+          "mean": 0.6201,
+          "median": 0.5967,
+          "p95": 1.0
+        }
+      },
+      "VC": {
+        "count": 4662,
+        "sample_rates": {
+          "16000": 4662
+        },
+        "subtypes": {
+          "PCM_16": 4662
+        },
+        "original_duration": {
+          "mean": 5.6481,
+          "median": 3.7384,
+          "p95": 14.1294
+        },
+        "rms_db": {
+          "mean": -25.4208,
+          "median": -24.33,
+          "p95": -19.86
+        },
+        "peak_amp": {
+          "mean": 0.5093,
+          "median": 0.4954,
+          "p95": 0.8798
+        }
+      },
+      "none": {
+        "count": 20000,
+        "sample_rates": {
+          "16000": 20000
+        },
+        "subtypes": {
+          "PCM_16": 20000
+        },
+        "original_duration": {
+          "mean": 5.6404,
+          "median": 5.4684,
+          "p95": 9.432
+        },
+        "rms_db": {
+          "mean": -24.6799,
+          "median": -23.74,
+          "p95": -16.49
+        },
+        "peak_amp": {
+          "mean": 0.5809,
+          "median": 0.5993,
+          "p95": 0.9426
+        }
+      }
+    }
+  },
+  "waveform_shortcut_summary": {
+    "scanned_clips": 4000,
+    "by_label": {
+      "fake": {
+        "count": 2000,
+        "sample_rates": {
+          "16000": 2000
+        },
+        "subtypes": {
+          "PCM_16": 2000
+        },
+        "original_duration": {
+          "mean": 4.8096,
+          "median": 3.3251,
+          "p95": 12.762
+        },
+        "rms_db": {
+          "mean": -23.6808,
+          "median": -23.745,
+          "p95": -16.349
+        },
+        "lead_sil_ms": {
+          "mean": 206.8862,
+          "median": 50.0,
+          "p95": 850.0
+        },
+        "trail_sil_ms": {
+          "mean": 270.4017,
+          "median": 118.9375,
+          "p95": 576.8906
+        },
+        "silence_frac": {
+          "mean": 0.2151,
+          "median": 0.1867,
+          "p95": 0.5144
+        },
+        "e_4_8k": {
+          "mean": 0.0325,
+          "median": 0.0135,
+          "p95": 0.1278
+        },
+        "e_7_8k": {
+          "mean": 0.0066,
+          "median": 0.0014,
+          "p95": 0.031
+        },
+        "dc_offset": {
+          "mean": 0.0003,
+          "median": 0.0,
+          "p95": 0.0007
+        }
+      },
+      "real": {
+        "count": 2000,
+        "sample_rates": {
+          "16000": 2000
+        },
+        "subtypes": {
+          "PCM_16": 2000
+        },
+        "original_duration": {
+          "mean": 5.7498,
+          "median": 5.52,
+          "p95": 9.672
+        },
+        "rms_db": {
+          "mean": -24.8405,
+          "median": -23.915,
+          "p95": -16.6685
+        },
+        "lead_sil_ms": {
+          "mean": 335.352,
+          "median": 70.0,
+          "p95": 1210.0
+        },
+        "trail_sil_ms": {
+          "mean": 477.1224,
+          "median": 204.0,
+          "p95": 1546.5
+        },
+        "silence_frac": {
+          "mean": 0.3096,
+          "median": 0.2986,
+          "p95": 0.6181
+        },
+        "e_4_8k": {
+          "mean": 0.0331,
+          "median": 0.0102,
+          "p95": 0.1452
+        },
+        "e_7_8k": {
+          "mean": 0.0029,
+          "median": 0.0004,
+          "p95": 0.0128
+        },
+        "dc_offset": {
+          "mean": 0.0001,
+          "median": 0.0,
+          "p95": 0.0001
+        }
+      }
+    },
+    "by_corpus": {
+      "BD": {
+        "count": 2000,
+        "sample_rates": {
+          "16000": 2000
+        },
+        "subtypes": {
+          "PCM_16": 2000
+        },
+        "original_duration": {
+          "mean": 4.8096,
+          "median": 3.3251,
+          "p95": 12.762
+        },
+        "rms_db": {
+          "mean": -23.6808,
+          "median": -23.745,
+          "p95": -16.349
+        },
+        "lead_sil_ms": {
+          "mean": 206.8862,
+          "median": 50.0,
+          "p95": 850.0
+        },
+        "trail_sil_ms": {
+          "mean": 270.4017,
+          "median": 118.9375,
+          "p95": 576.8906
+        },
+        "silence_frac": {
+          "mean": 0.2151,
+          "median": 0.1867,
+          "p95": 0.5144
+        },
+        "e_4_8k": {
+          "mean": 0.0325,
+          "median": 0.0135,
+          "p95": 0.1278
+        },
+        "e_7_8k": {
+          "mean": 0.0066,
+          "median": 0.0014,
+          "p95": 0.031
+        },
+        "dc_offset": {
+          "mean": 0.0003,
+          "median": 0.0,
+          "p95": 0.0007
+        }
+      },
+      "CommonVoice": {
+        "count": 1400,
+        "sample_rates": {
+          "16000": 1400
+        },
+        "subtypes": {
+          "PCM_16": 1400
+        },
+        "original_duration": {
+          "mean": 6.1111,
+          "median": 6.006,
+          "p95": 9.24
+        },
+        "rms_db": {
+          "mean": -24.5633,
+          "median": -22.53,
+          "p95": -15.928
+        },
+        "lead_sil_ms": {
+          "mean": 465.9814,
+          "median": 280.0,
+          "p95": 1350.0
+        },
+        "trail_sil_ms": {
+          "mean": 656.8327,
+          "median": 484.0,
+          "p95": 1794.8
+        },
+        "silence_frac": {
+          "mean": 0.3561,
+          "median": 0.3583,
+          "p95": 0.6486
+        },
+        "e_4_8k": {
+          "mean": 0.0362,
+          "median": 0.0111,
+          "p95": 0.1631
+        },
+        "e_7_8k": {
+          "mean": 0.003,
+          "median": 0.0003,
+          "p95": 0.0138
+        },
+        "dc_offset": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0001
+        }
+      },
+      "LibriTTS": {
+        "count": 300,
+        "sample_rates": {
+          "16000": 300
+        },
+        "subtypes": {
+          "PCM_16": 300
+        },
+        "original_duration": {
+          "mean": 6.231,
+          "median": 4.695,
+          "p95": 17.441
+        },
+        "rms_db": {
+          "mean": -24.413,
+          "median": -24.29,
+          "p95": -19.314
+        },
+        "lead_sil_ms": {
+          "mean": 43.1333,
+          "median": 50.0,
+          "p95": 80.0
+        },
+        "trail_sil_ms": {
+          "mean": 92.744,
+          "median": 100.0,
+          "p95": 180.0
+        },
+        "silence_frac": {
+          "mean": 0.1656,
+          "median": 0.1629,
+          "p95": 0.2906
+        },
+        "e_4_8k": {
+          "mean": 0.039,
+          "median": 0.0134,
+          "p95": 0.1747
+        },
+        "e_7_8k": {
+          "mean": 0.0041,
+          "median": 0.0008,
+          "p95": 0.016
+        },
+        "dc_offset": {
+          "mean": 0.0002,
+          "median": 0.0,
+          "p95": 0.0008
+        }
+      },
+      "VCTK": {
+        "count": 300,
+        "sample_rates": {
+          "16000": 300
+        },
+        "subtypes": {
+          "PCM_16": 300
+        },
+        "original_duration": {
+          "mean": 3.5829,
+          "median": 3.2436,
+          "p95": 6.4564
+        },
+        "rms_db": {
+          "mean": -26.5614,
+          "median": -26.065,
+          "p95": -22.2875
+        },
+        "lead_sil_ms": {
+          "mean": 17.9667,
+          "median": 0.0,
+          "p95": 70.0
+        },
+        "trail_sil_ms": {
+          "mean": 22.8529,
+          "median": 9.625,
+          "p95": 68.6063
+        },
+        "silence_frac": {
+          "mean": 0.2365,
+          "median": 0.2303,
+          "p95": 0.4266
+        },
+        "e_4_8k": {
+          "mean": 0.0125,
+          "median": 0.0071,
+          "p95": 0.033
+        },
+        "e_7_8k": {
+          "mean": 0.0009,
+          "median": 0.0004,
+          "p95": 0.0031
+        },
+        "dc_offset": {
+          "mean": 0.0,
+          "median": 0.0,
+          "p95": 0.0001
+        }
+      }
+    },
+    "by_generator_type": {
+      "NV": {
+        "count": 534,
+        "sample_rates": {
+          "16000": 534
+        },
+        "subtypes": {
+          "PCM_16": 534
+        },
+        "original_duration": {
+          "mean": 4.6181,
+          "median": 3.4598,
+          "p95": 12.1126
+        },
+        "rms_db": {
+          "mean": -24.9442,
+          "median": -24.94,
+          "p95": -18.8555
+        },
+        "lead_sil_ms": {
+          "mean": 265.2809,
+          "median": 60.0,
+          "p95": 1173.5
+        },
+        "trail_sil_ms": {
+          "mean": 163.9848,
+          "median": 116.5625,
+          "p95": 548.3531
+        },
+        "silence_frac": {
+          "mean": 0.2717,
+          "median": 0.2129,
+          "p95": 0.6056
+        },
+        "e_4_8k": {
+          "mean": 0.0278,
+          "median": 0.009,
+          "p95": 0.1256
+        },
+        "e_7_8k": {
+          "mean": 0.0042,
+          "median": 0.0008,
+          "p95": 0.0166
+        },
+        "dc_offset": {
+          "mean": 0.0004,
+          "median": 0.0,
+          "p95": 0.0005
+        }
+      },
+      "TTS": {
+        "count": 1000,
+        "sample_rates": {
+          "16000": 1000
+        },
+        "subtypes": {
+          "PCM_16": 1000
+        },
+        "original_duration": {
+          "mean": 4.6839,
+          "median": 3.0125,
+          "p95": 13.1348
+        },
+        "rms_db": {
+          "mean": -22.4277,
+          "median": -21.985,
+          "p95": -14.919
+        },
+        "lead_sil_ms": {
+          "mean": 100.9976,
+          "median": 30.0,
+          "p95": 400.5
+        },
+        "trail_sil_ms": {
+          "mean": 192.0174,
+          "median": 120.6875,
+          "p95": 498.7531
+        },
+        "silence_frac": {
+          "mean": 0.1809,
+          "median": 0.1787,
+          "p95": 0.3654
+        },
+        "e_4_8k": {
+          "mean": 0.0362,
+          "median": 0.0204,
+          "p95": 0.1203
+        },
+        "e_7_8k": {
+          "mean": 0.0095,
+          "median": 0.0033,
+          "p95": 0.0405
+        },
+        "dc_offset": {
+          "mean": 0.0001,
+          "median": 0.0,
+          "p95": 0.0006
+        }
+      },
+      "VC": {
+        "count": 466,
+        "sample_rates": {
+          "16000": 466
+        },
+        "subtypes": {
+          "PCM_16": 466
+        },
+        "original_duration": {
+          "mean": 5.2986,
+          "median": 3.7708,
+          "p95": 13.3
+        },
+        "rms_db": {
+          "mean": -24.922,
+          "median": -23.935,
+          "p95": -19.555
+        },
+        "lead_sil_ms": {
+          "mean": 367.199,
+          "median": 60.0,
+          "p95": 930.0
+        },
+        "trail_sil_ms": {
+          "mean": 560.5541,
+          "median": 110.0625,
+          "p95": 860.6094
+        },
+        "silence_frac": {
+          "mean": 0.2236,
+          "median": 0.1808,
+          "p95": 0.5535
+        },
+        "e_4_8k": {
+          "mean": 0.0299,
+          "median": 0.0109,
+          "p95": 0.1308
+        },
+        "e_7_8k": {
+          "mean": 0.003,
+          "median": 0.0006,
+          "p95": 0.0153
+        },
+        "dc_offset": {
+          "mean": 0.0004,
+          "median": 0.0002,
+          "p95": 0.0011
+        }
+      },
+      "none": {
+        "count": 2000,
+        "sample_rates": {
+          "16000": 2000
+        },
+        "subtypes": {
+          "PCM_16": 2000
+        },
+        "original_duration": {
+          "mean": 5.7498,
+          "median": 5.52,
+          "p95": 9.672
+        },
+        "rms_db": {
+          "mean": -24.8405,
+          "median": -23.915,
+          "p95": -16.6685
+        },
+        "lead_sil_ms": {
+          "mean": 335.352,
+          "median": 70.0,
+          "p95": 1210.0
+        },
+        "trail_sil_ms": {
+          "mean": 477.1224,
+          "median": 204.0,
+          "p95": 1546.5
+        },
+        "silence_frac": {
+          "mean": 0.3096,
+          "median": 0.2986,
+          "p95": 0.6181
+        },
+        "e_4_8k": {
+          "mean": 0.0331,
+          "median": 0.0102,
+          "p95": 0.1452
+        },
+        "e_7_8k": {
+          "mean": 0.0029,
+          "median": 0.0004,
+          "p95": 0.0128
+        },
+        "dc_offset": {
+          "mean": 0.0001,
+          "median": 0.0,
+          "p95": 0.0001
+        }
+      }
+    }
+  },
+  "shortcut_findings": [
+    "Trailing silence differs strongly: REAL median=204.0 ms vs FAKE median=118.9 ms (driven by CommonVoice).",
+    "Duration differs: REAL median=5.52 s vs FAKE median=3.33 s.",
+    "High-frequency (7-8 kHz) energy differs: REAL mean=0.0029 vs FAKE mean=0.0066 (likely MP3 pre-compression in CommonVoice)."
+  ]
+}

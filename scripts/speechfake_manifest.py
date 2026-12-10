@@ -1,4 +1,4 @@
-"""Stage 3: Build the SpeechFake sample manifest, full English pool audit, and speaker-overlap report."""
+"""Stage 3: Build the SpeechFake manifest (40k or sample), full catalog overlap audit, and quality flags."""
 
 from __future__ import annotations
 
@@ -25,13 +25,19 @@ PRESET_SPEAKER_RE = re.compile(r"^TTS\d+$")
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Build Stage 3 SpeechFake manifest and audit reports.")
+    parser = argparse.ArgumentParser(description="Build SpeechFake manifest and speaker-overlap audit.")
     parser.add_argument("--config", type=str, default=None, help="Path to config.yaml")
+    parser.add_argument(
+        "--source-dir",
+        type=str,
+        default="speechfake_40k",
+        help="Subdirectory under raw_data_dir (default: speechfake_40k)",
+    )
     return parser.parse_args()
 
 
 def classify_speaker_id(raw_spk: object, source_name: str) -> tuple[str, str]:
-    """Preserve real speaker IDs, distinguish synthetic presets, and mark missing as unavailable."""
+    """Preserve genuine human speaker IDs, separate synthetic TTS presets, and mark missing as unavailable."""
     if pd.isna(raw_spk):
         return "unavailable", "unavailable"
     val = str(raw_spk).strip()
@@ -41,14 +47,20 @@ def classify_speaker_id(raw_spk: object, source_name: str) -> tuple[str, str]:
         return val, "genuine_human"
     if PRESET_SPEAKER_RE.match(val):
         return val, "synthetic_preset"
-    # Fallback for any other non-empty ID
     if source_name in ("CommonVoice", "EdgeTTS"):
         return "unavailable", "unavailable"
     return val, "other_unclassified"
 
 
+def extract_utterance_stem(rel_path: str) -> str:
+    stem = Path(rel_path).stem
+    if "@" in stem:
+        stem = stem.split("@")[-1]
+    return stem
+
+
 def inspect_wav_quality(wav_path: Path, min_clip_sec: float) -> dict:
-    """Measure audio signal stats without modifying or deleting files."""
+    """Measure signal properties without modifying or deleting any audio files."""
     flags: list[str] = []
     try:
         info = sf.info(wav_path)
@@ -102,7 +114,6 @@ def load_full_english_catalog(meta_dir: Path, logger) -> tuple[pd.DataFrame, dic
     frames = []
     excluded_notes = []
 
-    # 1. Real/ English CSVs
     for p in sorted((meta_dir / "Real").glob("*.csv")):
         df = pd.read_csv(p)
         en = df[df["language"].astype(str).str.strip().str.lower() == "en"].copy()
@@ -111,10 +122,8 @@ def load_full_english_catalog(meta_dir: Path, logger) -> tuple[pd.DataFrame, dic
             continue
         en["corpus"] = p.stem
         en["source_csv"] = f"Real/{p.name}"
-        en["audio_downloaded_in_sample"] = False
         frames.append(en)
 
-    # 2. BD/ English CSVs (explicitly using BD/TTS_MeloTTS.csv filtered by language=='en')
     for p in sorted((meta_dir / "BD").glob("*.csv")):
         df = pd.read_csv(p)
         en = df[df["language"].astype(str).str.strip().str.lower() == "en"].copy()
@@ -127,17 +136,14 @@ def load_full_english_catalog(meta_dir: Path, logger) -> tuple[pd.DataFrame, dic
             continue
         en["corpus"] = "BD"
         en["source_csv"] = f"BD/{p.name}"
-        en["audio_downloaded_in_sample"] = False
         frames.append(en)
 
-    # 3. MD/EdgeTTS only (exclude MD/TTS_MeloTTS_en.csv and duplicate BD pointers)
     edge_path = meta_dir / "MD" / "TTS_EdgeTTS_en.csv"
     if edge_path.exists():
         edge_df = pd.read_csv(edge_path)
         edge_en = edge_df[edge_df["language"].astype(str).str.strip().str.lower() == "en"].copy()
         edge_en["corpus"] = "MD"
         edge_en["source_csv"] = "MD/TTS_EdgeTTS_en.csv"
-        edge_en["audio_downloaded_in_sample"] = False
         frames.append(edge_en)
 
     for p in sorted((meta_dir / "MD").glob("*en*.csv")):
@@ -172,18 +178,13 @@ def load_full_english_catalog(meta_dir: Path, logger) -> tuple[pd.DataFrame, dic
 
 
 def build_speaker_overlap_report(catalog: pd.DataFrame, sample_df: pd.DataFrame) -> tuple[pd.DataFrame, set[str], dict]:
-    """Identify every speaker appearing in both REAL and FAKE records across the full catalog and sample."""
+    """Identify every speaker appearing in both REAL and FAKE records across full catalog and selected manifest."""
     known = catalog[catalog["speaker_id"] != "unavailable"].copy()
     grouped = (
         known.groupby(["speaker_id", "speaker_id_type", "norm_label"])
-        .agg(
-            clip_count=("file", "size"),
-            corpora=("corpus", lambda s: ",".join(sorted(set(s)))),
-            models=("model", lambda s: ",".join(sorted(set(str(x) for x in s)))),
-        )
+        .agg(clip_count=("file", "size"))
         .reset_index()
     )
-
     piv = grouped.pivot(index=["speaker_id", "speaker_id_type"], columns="norm_label", values="clip_count").fillna(0)
     for col in ("real", "fake"):
         if col not in piv.columns:
@@ -193,7 +194,6 @@ def build_speaker_overlap_report(catalog: pd.DataFrame, sample_df: pd.DataFrame)
     piv["fake"] = piv["fake"].astype(int)
     piv["appears_in_both_real_and_fake"] = (piv["real"] > 0) & (piv["fake"] > 0)
 
-    # Add models & corpora metadata
     meta_agg = (
         known.groupby("speaker_id")
         .agg(
@@ -204,13 +204,13 @@ def build_speaker_overlap_report(catalog: pd.DataFrame, sample_df: pd.DataFrame)
     )
     overlap_full = piv.merge(meta_agg, on="speaker_id", how="left")
 
-    sample_real_spks = set(sample_df.loc[(sample_df["label"] == "real") & (sample_df["speaker_id"] != "unavailable"), "speaker_id"])
-    sample_fake_spks = set(sample_df.loc[(sample_df["label"] == "fake") & (sample_df["speaker_id"] != "unavailable"), "speaker_id"])
-    sample_overlap = sample_real_spks & sample_fake_spks
+    cur_real_spks = set(sample_df.loc[(sample_df["label"] == "real") & (sample_df["speaker_id"] != "unavailable"), "speaker_id"])
+    cur_fake_spks = set(sample_df.loc[(sample_df["label"] == "fake") & (sample_df["speaker_id"] != "unavailable"), "speaker_id"])
+    cur_overlap = cur_real_spks & cur_fake_spks
 
-    overlap_full["in_current_sample_real"] = overlap_full["speaker_id"].isin(sample_real_spks)
-    overlap_full["in_current_sample_fake"] = overlap_full["speaker_id"].isin(sample_fake_spks)
-    overlap_full["in_current_sample_both"] = overlap_full["speaker_id"].isin(sample_overlap)
+    overlap_full["in_current_manifest_real"] = overlap_full["speaker_id"].isin(cur_real_spks)
+    overlap_full["in_current_manifest_fake"] = overlap_full["speaker_id"].isin(cur_fake_spks)
+    overlap_full["in_current_manifest_both"] = overlap_full["speaker_id"].isin(cur_overlap)
 
     overlap_only = overlap_full[overlap_full["appears_in_both_real_and_fake"]].sort_values("speaker_id").reset_index(drop=True)
     both_spks_set = set(overlap_only["speaker_id"])
@@ -218,20 +218,10 @@ def build_speaker_overlap_report(catalog: pd.DataFrame, sample_df: pd.DataFrame)
     summary = {
         "full_catalog_unique_known_speakers": int(len(overlap_full)),
         "full_catalog_by_speaker_id_type": overlap_full["speaker_id_type"].value_counts().to_dict(),
-        "full_catalog_real_only_speakers": int(((overlap_full["real"] > 0) & (overlap_full["fake"] == 0)).sum()),
-        "full_catalog_fake_only_speakers": int(((overlap_full["fake"] > 0) & (overlap_full["real"] == 0)).sum()),
         "full_catalog_overlapping_real_and_fake_speakers": int(len(both_spks_set)),
-        "full_catalog_overlapping_real_clips": int(overlap_only["real"].sum()),
-        "full_catalog_overlapping_fake_clips": int(overlap_only["fake"].sum()),
-        "sample_unique_real_speakers": int(len(sample_real_spks)),
-        "sample_unique_fake_speakers": int(len(sample_fake_spks)),
-        "sample_overlapping_real_and_fake_speakers": int(len(sample_overlap)),
-        "sample_overlapping_speaker_ids": sorted(sample_overlap),
-        "limitations": {
-            "CommonVoice": "50,000 English real clips have NO speaker IDs (all '-' -> marked 'unavailable'); speaker separation cannot be guaranteed for CommonVoice in Stage 6.",
-            "EdgeTTS": "20,000 MD/EdgeTTS English fake clips have NO speaker IDs (all '-' -> marked 'unavailable').",
-            "TTS_presets": "Single-voice TTS preset IDs (e.g., TTS018 shared across 7 TTS models) are tagged 'synthetic_preset', distinct from genuine human speaker IDs ('LT*', 'VC*').",
-        },
+        "current_manifest_unique_real_speakers": int(len(cur_real_spks)),
+        "current_manifest_unique_fake_speakers": int(len(cur_fake_spks)),
+        "current_manifest_overlapping_real_and_fake_speakers": int(len(cur_overlap)),
     }
     return overlap_only, both_spks_set, summary
 
@@ -244,36 +234,35 @@ def main() -> None:
 
     raw_dir = resolve_path(cfg["paths"]["raw_data_dir"])
     meta_dir = raw_dir / "speechfake_metadata" / "extracted" / "metadata"
-    sample_root = raw_dir / "speechfake_sample"
+    audio_root = raw_dir / args.source_dir
     manifests_dir = resolve_path(cfg["paths"]["manifests_dir"])
     manifests_dir.mkdir(parents=True, exist_ok=True)
     min_clip_sec = float(cfg["audio"]["min_clip_seconds"])
 
-    # 1. Audit full English candidate catalog (metadata only, no new audio downloaded)
     catalog, pool_summary = load_full_english_catalog(meta_dir, logger)
     catalog_lookup = catalog.drop_duplicates(subset=["file"]).set_index("file").to_dict(orient="index")
 
-    # 2. Scan all existing downloaded WAV files in speechfake_sample
-    wav_files = sorted(sample_root.rglob("*.wav"))
-    logger.info(f"Scanning {len(wav_files)} SpeechFake sample WAV files under {sample_root}")
+    wav_files = sorted(audio_root.rglob("*.wav"))
+    logger.info(f"Scanning {len(wav_files):,} SpeechFake WAV files under {audio_root}")
 
     rows = []
     unmatched_files = []
     non_english_files = []
 
     for wav_path in tqdm(wav_files, desc="SpeechFake manifest"):
-        rel_posix = wav_path.relative_to(sample_root).as_posix()
+        rel_posix = wav_path.relative_to(audio_root).as_posix()
         meta = catalog_lookup.get(rel_posix)
         if meta is None:
             unmatched_files.append(rel_posix)
             logger.warning(f"File not found in English metadata catalog: {rel_posix}")
             continue
 
+        orig_label = str(meta["label"]).strip().lower()
+        norm_label = LABEL_MAP.get(orig_label, orig_label)
         lang = str(meta.get("language", "")).strip().lower()
         if lang != "en":
             non_english_files.append((rel_posix, lang))
 
-        norm_label = LABEL_MAP.get(str(meta["label"]).strip().lower(), str(meta["label"]))
         corpus = str(meta["corpus"])
         spk_id, spk_type = classify_speaker_id(meta["speaker"], corpus)
         model_name = str(meta["model"]).strip()
@@ -289,12 +278,14 @@ def main() -> None:
             "source_dataset": "inclusionAI/SPEECHFAKE",
             "corpus": corpus,
             "source_csv": str(meta["source_csv"]),
+            "original_label": orig_label,
             "label": norm_label,
             "generator": generator,
             "generator_type": generator_type,
             "speaker_id": spk_id,
             "speaker_id_type": spk_type,
-            "speaker_overlap_real_fake": False,  # populated after overlap cross-reference
+            "utterance_stem": extract_utterance_stem(rel_posix),
+            "speaker_overlap_real_fake": False,
             "original_duration": q["original_duration"],
             "original_sample_rate": q["original_sample_rate"],
             "channels": q["channels"],
@@ -309,8 +300,6 @@ def main() -> None:
         })
 
     df = pd.DataFrame(rows)
-
-    # 3. Cross-reference the 218 overlapping real/fake speakers across full English catalog + sample
     overlap_df, overlap_spks_set, overlap_summary = build_speaker_overlap_report(catalog, df)
     df["speaker_overlap_real_fake"] = df["speaker_id"].isin(overlap_spks_set)
 
@@ -327,52 +316,41 @@ def main() -> None:
     pool_path = manifests_dir / "speechfake_candidate_pool_audit.json"
     pool_path.write_text(json.dumps(pool_summary, indent=2), encoding="utf-8")
 
+    sf_cfg = cfg["targets"]["datasets"]["speechfake"]
     audit = {
         "dataset": "speechfake",
         "source_dataset": "inclusionAI/SPEECHFAKE",
+        "source_dir": str(audio_root),
         "license": "CC BY 4.0",
         "target_full_clips": {
-            "total": int(cfg["targets"]["datasets"]["speechfake"]["target_clips"]),
-            "real": int(cfg["targets"]["datasets"]["speechfake"]["real_target_clips"]),
-            "fake": int(cfg["targets"]["datasets"]["speechfake"]["fake_target_clips"]),
+            "total": int(sf_cfg["target_clips"]),
+            "real": int(sf_cfg["real_target_clips"]),
+            "fake": int(sf_cfg["fake_target_clips"]),
         },
-        "sample_total_rows": int(len(df)),
+        "manifest_total_rows": int(len(df)),
         "label_counts": df["label"].value_counts().to_dict(),
         "corpus_counts": df["corpus"].value_counts().to_dict(),
         "generator_type_counts": df["generator_type"].value_counts().to_dict(),
-        "generator_counts": df["generator"].value_counts().sort_index().to_dict(),
+        "generator_stream_counts": df.groupby(["generator_type", "generator"]).size().to_dict() if len(df) else {},
         "speaker_id_type_counts": df["speaker_id_type"].value_counts().to_dict(),
-        "sample_rows_with_overlapping_speaker": int(df["speaker_overlap_real_fake"].sum()),
+        "rows_with_overlapping_speaker": int(df["speaker_overlap_real_fake"].sum()),
         "sample_rate_counts": {str(k): int(v) for k, v in df["original_sample_rate"].value_counts().items()},
         "language_counts": df["language"].value_counts().to_dict(),
-        "unmatched_sample_files": unmatched_files,
-        "non_english_sample_files": non_english_files,
+        "unmatched_files": unmatched_files,
+        "non_english_files": non_english_files,
         "questionable_counts_by_flag": questionable["quality_flag"].value_counts().to_dict(),
         "questionable_total_rows": int(len(questionable)),
         "rows_dropped": 0,
         "speaker_overlap_summary": overlap_summary,
-        "candidate_pool_totals": {
-            "real_en_available": int(sum(pool_summary["real_by_corpus"].values())),
-            "fake_bd_en_available": int(sum(pool_summary["fake_bd_by_model"].values())),
-            "fake_md_edgetts_en_available": int(pool_summary["fake_md_edgetts_count"]),
-        },
-        "outputs": {
-            "manifest_csv": str(manifest_path),
-            "speaker_overlap_csv": str(overlap_csv_path),
-            "questionable_csv": str(q_path),
-            "candidate_pool_json": str(pool_path),
-        },
     }
+    # Convert tuple keys from groupby to string for JSON
+    audit["generator_stream_counts"] = {f"{k[0]}|{k[1]}": int(v) for k, v in audit["generator_stream_counts"].items()}
 
     report_path = manifests_dir / "speechfake_audit_report.json"
     report_path.write_text(json.dumps(audit, indent=2), encoding="utf-8")
 
-    logger.info(f"Wrote SpeechFake manifest ({len(df)} rows, 0 dropped) -> {manifest_path}")
-    logger.info(
-        f"Speaker overlap report ({len(overlap_df)} overlapping speakers across full catalog; "
-        f"{overlap_summary['sample_overlapping_real_and_fake_speakers']} overlapping in current sample) -> {overlap_csv_path}"
-    )
-    logger.info(f"Questionable rows flagged ({len(questionable)}) -> {q_path}")
+    logger.info(f"Wrote SpeechFake manifest ({len(df):,} rows, 0 dropped) -> {manifest_path}")
+    logger.info(f"Questionable rows flagged ({len(questionable):,}) -> {q_path}")
     logger.info(f"Audit report -> {report_path}")
     logger.info(f"Log saved to: {log_path}")
 

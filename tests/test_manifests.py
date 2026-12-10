@@ -1,4 +1,4 @@
-"""Stage 3 verification tests for generated manifests and speaker-overlap invariants."""
+"""Stage 3 verification tests for SpeechFake 40k selection, manifest, overlap, and shortcut reports."""
 
 from pathlib import Path
 import json
@@ -11,22 +11,26 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 
-def test_speechfake_manifest_and_overlap_invariants() -> None:
+def test_speechfake_40k_manifest_and_reports() -> None:
+    selected_path = PROJECT_ROOT / "manifests" / "speechfake_selected_ids.csv"
     manifest_path = PROJECT_ROOT / "manifests" / "speechfake_manifest.csv"
     overlap_path = PROJECT_ROOT / "manifests" / "speechfake_speaker_overlap.csv"
     audit_path = PROJECT_ROOT / "manifests" / "speechfake_audit_report.json"
     pool_path = PROJECT_ROOT / "manifests" / "speechfake_candidate_pool_audit.json"
-    for p in (manifest_path, overlap_path, audit_path, pool_path):
-        assert p.exists()
+    shortcut_path = PROJECT_ROOT / "manifests" / "speechfake_shortcut_report.json"
+
+    for p in (selected_path, manifest_path, overlap_path, audit_path, pool_path, shortcut_path):
+        assert p.exists(), f"Missing {p}"
 
     df = pd.read_csv(manifest_path, keep_default_na=False)
-    assert len(df) == 992
-    assert set(df["label"].unique()) == {"real", "fake"}
+    assert len(df) == 40000
+    assert (df["label"] == "real").sum() == 20000
+    assert (df["label"] == "fake").sum() == 20000
     assert set(df["language"].unique()) == {"en"}
     assert (df["split"] == "").all()
 
     cv = df[df["corpus"] == "CommonVoice"]
-    assert len(cv) == 300
+    assert len(cv) == 14000
     assert (cv["speaker_id"] == "unavailable").all()
     assert (cv["speaker_id_type"] == "unavailable").all()
 
@@ -34,6 +38,15 @@ def test_speechfake_manifest_and_overlap_invariants() -> None:
     assert len(overlap) == 218
     assert (overlap["appears_in_both_real_and_fake"]).all()
 
+    audit = json.loads(audit_path.read_text(encoding="utf-8"))
+    assert audit["rows_dropped"] == 0
+    assert audit["manifest_total_rows"] == 40000
+    assert len(audit["generator_stream_counts"]) == 31  # 30 BD streams + none|none
+
     pool = json.loads(pool_path.read_text(encoding="utf-8"))
     assert pool["fake_md_edgetts_count"] == 20000
     assert any("TTS_MeloTTS_en.csv" in e["csv"] for e in pool["excluded_csvs"])
+
+    shortcut = json.loads(shortcut_path.read_text(encoding="utf-8"))
+    assert shortcut["manifest_rows"] == 40000
+    assert shortcut["waveform_shortcut_summary"]["scanned_clips"] == 4000
