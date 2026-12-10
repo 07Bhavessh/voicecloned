@@ -325,3 +325,51 @@ def test_speechfake_step3b_windowing_invariants() -> None:
 
     rep = json.loads(rep_p.read_text(encoding="utf-8"))
     assert rep["disk_usage"]["wav_files_written"] == 53450
+
+
+def test_speechfake_step4_shortcut_audit_invariants() -> None:
+    from sklearn.metrics import roc_auc_score
+
+    feat_p = PROJECT_ROOT / "manifests" / "speechfake_step4_shortcut_features.csv"
+    pred_p = PROJECT_ROOT / "manifests" / "speechfake_step4_predictions.csv"
+    rep_p = PROJECT_ROOT / "manifests" / "speechfake_step4_shortcut_report.json"
+    all_p = PROJECT_ROOT / "manifests" / "speechfake_step3b_all_windows_manifest.csv"
+    for p in (feat_p, pred_p, rep_p, all_p):
+        assert p.exists(), f"Missing {p}"
+
+    feat = pd.read_csv(feat_p, keep_default_na=False)
+    preds = pd.read_csv(pred_p, keep_default_na=False)
+    all_w = pd.read_csv(all_p, usecols=["window_id", "split", "split_group_id", "label"], keep_default_na=False)
+    rep = json.loads(rep_p.read_text(encoding="utf-8"))
+
+    assert len(feat) == 53450
+    assert (feat["window_id"] == all_w["window_id"]).all()
+    assert (feat["split"] == all_w["split"]).all()
+    assert (feat["split_group_id"] == all_w["split_group_id"]).all()
+    assert int(feat.isna().sum().sum()) == 0
+
+    assert len(preds) == 40900
+    tr_p = preds[preds["split"] == "train"]
+    va_p = preds[preds["split"] == "val"]
+    va_b = va_p[va_p["selected_in_balanced_bool"].astype(str).str.lower() == "true"]
+    assert len(tr_p) == 24426 and len(va_p) == 16474 and len(va_b) == 11536
+
+    y_tr = (tr_p["label"] == "fake").astype(int).to_numpy()
+    y_vu = (va_p["label"] == "fake").astype(int).to_numpy()
+    y_vb = (va_b["label"] == "fake").astype(int).to_numpy()
+
+    forbidden = {"label", "y", "corpus", "generator", "generator_type", "window_path", "source_clip_id", "split", "split_group_id"}
+    for suite_key, suite_rep in (
+        ("tier1_acoustic_summary", rep["tier1_acoustic_summary_baseline"]),
+        ("tier2_acoustic_plus_pipeline", rep["tier2_acoustic_plus_pipeline_baseline"]),
+    ):
+        assert not (set(suite_rep["features"]) & forbidden)
+        for m_name, m_rep in suite_rep["models"].items():
+            col = f"{suite_key}__{m_name}_prob"
+            assert round(float(roc_auc_score(y_tr, tr_p[col])), 5) == m_rep["train_groupkfold_5_oof"]["roc_auc"]
+            assert round(float(roc_auc_score(y_vb, va_b[col])), 5) == m_rep["val_balanced_11536"]["roc_auc"]
+            assert round(float(roc_auc_score(y_vu, va_p[col])), 5) == m_rep["val_unbalanced_16474"]["roc_auc"]
+
+    assert rep["audit_guarantees"]["audio_modified"] is False
+    assert rep["audit_guarantees"]["splits_modified"] is False
+    assert rep["audit_guarantees"]["group_kfold_column"] == "split_group_id"
