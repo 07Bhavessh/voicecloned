@@ -1,0 +1,321 @@
+{
+  "step": "Step 1 - Quality Control",
+  "thresholds": {
+    "min_post_trim_duration_sec": 1.0,
+    "silence_threshold_dBFS": -50.0,
+    "edge_pad_ms_each_side": 50,
+    "max_clipped_fraction": 0.005,
+    "target_active_rms_dBFS": -23.0,
+    "true_peak_ceiling_dBFS": -1.0
+  },
+  "before_counts": {
+    "total": 40000,
+    "by_label": {
+      "fake": 20000,
+      "real": 20000
+    }
+  },
+  "dropped_counts": {
+    "total": 1116,
+    "by_label": {
+      "fake": 819,
+      "real": 297
+    },
+    "by_reason": {
+      "post_trim_short_lt_1.0s": 968,
+      "near_silent_lt_-50dBFS": 87,
+      "near_silent_lt_-50dBFS|post_trim_short_lt_1.0s": 40,
+      "severely_clipped_gt_0.5pct": 13,
+      "post_trim_short_lt_1.0s|near_silent_lt_-50dBFS": 8
+    }
+  },
+  "refill_counts": {
+    "total_refilled": 1116,
+    "refill_candidates_rejected_by_qc": 69,
+    "by_label": {
+      "fake": 819,
+      "real": 297
+    }
+  },
+  "after_counts": {
+    "total": 40000,
+    "by_label": {
+      "fake": 20000,
+      "real": 20000
+    },
+    "peak_limited_clips": 2338,
+    "processed_active_rms_median_dBFS": -23.0
+  },
+  "by_stream": [
+    {
+      "stream": "CommonVoice",
+      "before": 14000,
+      "dropped": 137,
+      "drop_rate_pct": 0.98,
+      "refilled": 137,
+      "after": 14000
+    },
+    {
+      "stream": "LibriTTS",
+      "before": 3000,
+      "dropped": 160,
+      "drop_rate_pct": 5.33,
+      "refilled": 160,
+      "after": 3000
+    },
+    {
+      "stream": "NV|BigVGAN",
+      "before": 667,
+      "dropped": 21,
+      "drop_rate_pct": 3.15,
+      "refilled": 21,
+      "after": 667
+    },
+    {
+      "stream": "NV|FastDiff",
+      "before": 667,
+      "dropped": 31,
+      "drop_rate_pct": 4.65,
+      "refilled": 31,
+      "after": 667
+    },
+    {
+      "stream": "NV|FullBandMelGAN",
+      "before": 667,
+      "dropped": 29,
+      "drop_rate_pct": 4.35,
+      "refilled": 29,
+      "after": 667
+    },
+    {
+      "stream": "NV|HifiGAN",
+      "before": 667,
+      "dropped": 37,
+      "drop_rate_pct": 5.55,
+      "refilled": 37,
+      "after": 667
+    },
+    {
+      "stream": "NV|MelGAN",
+      "before": 667,
+      "dropped": 26,
+      "drop_rate_pct": 3.9,
+      "refilled": 26,
+      "after": 667
+    },
+    {
+      "stream": "NV|ParallelWaveGAN",
+      "before": 667,
+      "dropped": 23,
+      "drop_rate_pct": 3.45,
+      "refilled": 23,
+      "after": 667
+    },
+    {
+      "stream": "NV|StyleMelGAN",
+      "before": 667,
+      "dropped": 44,
+      "drop_rate_pct": 6.6,
+      "refilled": 44,
+      "after": 667
+    },
+    {
+      "stream": "NV|WaveGlow",
+      "before": 667,
+      "dropped": 50,
+      "drop_rate_pct": 7.5,
+      "refilled": 50,
+      "after": 667
+    },
+    {
+      "stream": "TTS|ChatTTS",
+      "before": 667,
+      "dropped": 0,
+      "drop_rate_pct": 0.0,
+      "refilled": 0,
+      "after": 667
+    },
+    {
+      "stream": "TTS|CosyVoice",
+      "before": 667,
+      "dropped": 39,
+      "drop_rate_pct": 5.85,
+      "refilled": 39,
+      "after": 667
+    },
+    {
+      "stream": "TTS|DiffGANTTS",
+      "before": 667,
+      "dropped": 4,
+      "drop_rate_pct": 0.6,
+      "refilled": 4,
+      "after": 667
+    },
+    {
+      "stream": "TTS|FastSpeech2",
+      "before": 667,
+      "dropped": 78,
+      "drop_rate_pct": 11.69,
+      "refilled": 78,
+      "after": 667
+    },
+    {
+      "stream": "TTS|FireRedTTS",
+      "before": 667,
+      "dropped": 0,
+      "drop_rate_pct": 0.0,
+      "refilled": 0,
+      "after": 667
+    },
+    {
+      "stream": "TTS|FishSpeech",
+      "before": 667,
+      "dropped": 23,
+      "drop_rate_pct": 3.45,
+      "refilled": 23,
+      "after": 667
+    },
+    {
+      "stream": "TTS|GlowTTS",
+      "before": 667,
+      "dropped": 22,
+      "drop_rate_pct": 3.3,
+      "refilled": 22,
+      "after": 667
+    },
+    {
+      "stream": "TTS|MeloTTS",
+      "before": 667,
+      "dropped": 35,
+      "drop_rate_pct": 5.25,
+      "refilled": 35,
+      "after": 667
+    },
+    {
+      "stream": "TTS|ParlerTTS",
+      "before": 667,
+      "dropped": 15,
+      "drop_rate_pct": 2.25,
+      "refilled": 15,
+      "after": 667
+    },
+    {
+      "stream": "TTS|PortaSpeech",
+      "before": 667,
+      "dropped": 24,
+      "drop_rate_pct": 3.6,
+      "refilled": 24,
+      "after": 667
+    },
+    {
+      "stream": "TTS|ProDiffTTS",
+      "before": 667,
+      "dropped": 22,
+      "drop_rate_pct": 3.3,
+      "refilled": 22,
+      "after": 667
+    },
+    {
+      "stream": "TTS|StyleTTS2",
+      "before": 667,
+      "dropped": 37,
+      "drop_rate_pct": 5.55,
+      "refilled": 37,
+      "after": 667
+    },
+    {
+      "stream": "TTS|Tacotron2",
+      "before": 666,
+      "dropped": 37,
+      "drop_rate_pct": 5.56,
+      "refilled": 37,
+      "after": 666
+    },
+    {
+      "stream": "TTS|Tortoise",
+      "before": 666,
+      "dropped": 10,
+      "drop_rate_pct": 1.5,
+      "refilled": 10,
+      "after": 666
+    },
+    {
+      "stream": "TTS|WaveNet",
+      "before": 666,
+      "dropped": 32,
+      "drop_rate_pct": 4.8,
+      "refilled": 32,
+      "after": 666
+    },
+    {
+      "stream": "VCTK",
+      "before": 3000,
+      "dropped": 0,
+      "drop_rate_pct": 0.0,
+      "refilled": 0,
+      "after": 3000
+    },
+    {
+      "stream": "VC|CosyVoice",
+      "before": 666,
+      "dropped": 16,
+      "drop_rate_pct": 2.4,
+      "refilled": 16,
+      "after": 666
+    },
+    {
+      "stream": "VC|FishSpeech",
+      "before": 666,
+      "dropped": 76,
+      "drop_rate_pct": 11.41,
+      "refilled": 76,
+      "after": 666
+    },
+    {
+      "stream": "VC|GPTSoVITS",
+      "before": 666,
+      "dropped": 30,
+      "drop_rate_pct": 4.5,
+      "refilled": 30,
+      "after": 666
+    },
+    {
+      "stream": "VC|OpenVoice",
+      "before": 666,
+      "dropped": 18,
+      "drop_rate_pct": 2.7,
+      "refilled": 18,
+      "after": 666
+    },
+    {
+      "stream": "VC|OpenVoiceTTS",
+      "before": 666,
+      "dropped": 17,
+      "drop_rate_pct": 2.55,
+      "refilled": 17,
+      "after": 666
+    },
+    {
+      "stream": "VC|SeedVC",
+      "before": 666,
+      "dropped": 7,
+      "drop_rate_pct": 1.05,
+      "refilled": 7,
+      "after": 666
+    },
+    {
+      "stream": "VC|StarGAN",
+      "before": 666,
+      "dropped": 16,
+      "drop_rate_pct": 2.4,
+      "refilled": 16,
+      "after": 666
+    }
+  ],
+  "outputs": {
+    "processed_dir": "C:\\VoiceCloningData\\processed\\speechfake_step1_qc",
+    "refill_raw_dir": "C:\\VoiceCloningData\\raw\\speechfake_40k_refill",
+    "step1_manifest_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step1_manifest.csv",
+    "dropped_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step1_dropped.csv"
+  }
+}

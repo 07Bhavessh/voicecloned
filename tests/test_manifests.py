@@ -50,3 +50,26 @@ def test_speechfake_40k_manifest_and_reports() -> None:
     shortcut = json.loads(shortcut_path.read_text(encoding="utf-8"))
     assert shortcut["manifest_rows"] == 40000
     assert shortcut["waveform_shortcut_summary"]["scanned_clips"] == 4000
+
+
+def test_speechfake_step1_qc_invariants() -> None:
+    step1_manifest = PROJECT_ROOT / "manifests" / "speechfake_step1_manifest.csv"
+    step1_dropped = PROJECT_ROOT / "manifests" / "speechfake_step1_dropped.csv"
+    step1_report = PROJECT_ROOT / "manifests" / "speechfake_step1_report.json"
+    for p in (step1_manifest, step1_dropped, step1_report):
+        assert p.exists(), f"Missing {p}"
+
+    df = pd.read_csv(step1_manifest, keep_default_na=False)
+    assert len(df) == 40000
+    assert (df["label"] == "real").sum() == 20000
+    assert (df["label"] == "fake").sum() == 20000
+    assert df["csv_rel_path"].nunique() == 40000
+    assert (df["post_trim_duration_50dB"] >= 1.0).all()
+    assert (df["processed_peak_amp"] <= 0.8913).all()
+    assert (df["split"] == "").all()
+
+    rep = json.loads(step1_report.read_text(encoding="utf-8"))
+    assert rep["before_counts"]["total"] == 40000
+    assert rep["dropped_counts"]["total"] == 1116
+    assert rep["refill_counts"]["total_refilled"] == 1116
+    assert rep["after_counts"]["total"] == 40000
