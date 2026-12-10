@@ -27,8 +27,6 @@ targets:
 
   # Approved Phase A full-run clip targets (finalized after Stage 2 inspection)
   datasets:
-    audeter:
-      target_clips: 50000
     speechfake:
       target_clips: 100000
       real_target_clips: 50000

@@ -19,5 +19,4 @@ def test_config_values() -> None:
     assert cfg["audio"]["segment_seconds"] == 4.0
     assert cfg["audio"]["min_clip_seconds"] == 1.0
     assert cfg["targets"]["sample_clips_per_dataset"] == 1000
-    assert cfg["targets"]["datasets"]["audeter"]["target_clips"] == 50000
     assert cfg["targets"]["datasets"]["speechfake"]["target_clips"] == 100000
