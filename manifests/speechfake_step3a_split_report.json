@@ -1,0 +1,942 @@
+{
+  "step": "SpeechFake Step 3A \u2014 Bounded Source Grouping and Provisional Train/Val Split Assignment",
+  "status": "complete_waiting_for_step3b_approval",
+  "seed": 42,
+  "runtime_seconds": 2.16,
+  "grouping_policy": {
+    "transitive_edges_used": [
+      "true_canonical_utterance_id",
+      "near_duplicate_group_id (NDG)",
+      "exact_dup_group_id (EDG)",
+      "real_nv_speaker_id",
+      "vc_source_speaker_id"
+    ],
+    "non_bridging_metadata_fields": [
+      "vc_target_speaker_id",
+      "tts_text_origin_speaker_id",
+      "tts_synthetic_preset_id",
+      "target_ref_utterance_id"
+    ],
+    "edge_key_counts": {
+      "canonical_utterance_keys_merged": 3995,
+      "ndg_keys_merged": 3316,
+      "edg_keys_merged": 8,
+      "real_nv_speaker_keys_merged": 342,
+      "vc_source_speaker_keys_merged": 325,
+      "combined_real_nv_vcsrc_speaker_keys_merged": 344
+    }
+  },
+  "atomic_groups_summary": {
+    "total_atomic_groups": 21934,
+    "component_size_distribution": {
+      "singletons_size_1": 20822,
+      "size_2_to_5": 783,
+      "size_6_to_20": 55,
+      "size_21_to_50": 133,
+      "size_51_to_100": 93,
+      "size_101_to_max": 48,
+      "median_size": 1.0,
+      "p95_size": 2.0,
+      "p99_size": 33.0,
+      "max_size": 168
+    },
+    "largest_10_components": [
+      {
+        "split_group_id": "SF_GRP_00001",
+        "size": 168,
+        "split": "val",
+        "by_label": {
+          "fake": 135,
+          "real": 33
+        },
+        "real_nv_speakers": [
+          "VC0236"
+        ],
+        "vc_source_speakers": [
+          "VC0236"
+        ],
+        "contains_fireredtts": true
+      },
+      {
+        "split_group_id": "SF_GRP_00002",
+        "size": 157,
+        "split": "train",
+        "by_label": {
+          "fake": 99,
+          "real": 58
+        },
+        "real_nv_speakers": [
+          "VC0258",
+          "VC0278"
+        ],
+        "vc_source_speakers": [
+          "VC0258",
+          "VC0278"
+        ],
+        "contains_fireredtts": false
+      },
+      {
+        "split_group_id": "SF_GRP_00003",
+        "size": 154,
+        "split": "val",
+        "by_label": {
+          "fake": 125,
+          "real": 29
+        },
+        "real_nv_speakers": [
+          "LT1088"
+        ],
+        "vc_source_speakers": [
+          "LT1088"
+        ],
+        "contains_fireredtts": true
+      },
+      {
+        "split_group_id": "SF_GRP_00004",
+        "size": 143,
+        "split": "val",
+        "by_label": {
+          "fake": 103,
+          "real": 40
+        },
+        "real_nv_speakers": [
+          "VC0231"
+        ],
+        "vc_source_speakers": [
+          "VC0231"
+        ],
+        "contains_fireredtts": true
+      },
+      {
+        "split_group_id": "SF_GRP_00005",
+        "size": 142,
+        "split": "val",
+        "by_label": {
+          "fake": 104,
+          "real": 38
+        },
+        "real_nv_speakers": [
+          "VC0261"
+        ],
+        "vc_source_speakers": [
+          "VC0261"
+        ],
+        "contains_fireredtts": true
+      },
+      {
+        "split_group_id": "SF_GRP_00006",
+        "size": 140,
+        "split": "train",
+        "by_label": {
+          "fake": 121,
+          "real": 19
+        },
+        "real_nv_speakers": [
+          "VC0239"
+        ],
+        "vc_source_speakers": [
+          "VC0239"
+        ],
+        "contains_fireredtts": false
+      },
+      {
+        "split_group_id": "SF_GRP_00007",
+        "size": 138,
+        "split": "val",
+        "by_label": {
+          "fake": 91,
+          "real": 47
+        },
+        "real_nv_speakers": [
+          "VC0244"
+        ],
+        "vc_source_speakers": [
+          "VC0244"
+        ],
+        "contains_fireredtts": true
+      },
+      {
+        "split_group_id": "SF_GRP_00008",
+        "size": 131,
+        "split": "val",
+        "by_label": {
+          "fake": 100,
+          "real": 31
+        },
+        "real_nv_speakers": [
+          "VC0259"
+        ],
+        "vc_source_speakers": [
+          "VC0259"
+        ],
+        "contains_fireredtts": true
+      },
+      {
+        "split_group_id": "SF_GRP_00009",
+        "size": 131,
+        "split": "val",
+        "by_label": {
+          "fake": 96,
+          "real": 35
+        },
+        "real_nv_speakers": [
+          "VC0264"
+        ],
+        "vc_source_speakers": [
+          "VC0264"
+        ],
+        "contains_fireredtts": true
+      },
+      {
+        "split_group_id": "SF_GRP_00010",
+        "size": 128,
+        "split": "train",
+        "by_label": {
+          "fake": 96,
+          "real": 32
+        },
+        "real_nv_speakers": [
+          "VC0248"
+        ],
+        "vc_source_speakers": [
+          "VC0248"
+        ],
+        "contains_fireredtts": false
+      }
+    ]
+  },
+  "split_summary": {
+    "total_clips": 40000,
+    "train_clips": 27476,
+    "val_clips": 12524,
+    "train_by_label": {
+      "fake": 13738,
+      "real": 13738
+    },
+    "val_by_label": {
+      "fake": 6262,
+      "real": 6262
+    },
+    "train_by_corpus": {
+      "BD": 13738,
+      "CommonVoice": 10304,
+      "LibriTTS": 1946,
+      "VCTK": 1488
+    },
+    "val_by_corpus": {
+      "BD": 6262,
+      "CommonVoice": 3696,
+      "VCTK": 1512,
+      "LibriTTS": 1054
+    },
+    "groups_in_train": 17608,
+    "groups_in_val": 4326,
+    "groups_in_val_breakdown": {
+      "fireredtts_connected_groups": 630,
+      "commonvoice_real_balance_singleton_groups": 3696
+    },
+    "by_stream": [
+      {
+        "label": "fake",
+        "generator_type": "NV",
+        "generator": "BigVGAN",
+        "total": 667,
+        "train": 288,
+        "val": 379
+      },
+      {
+        "label": "fake",
+        "generator_type": "NV",
+        "generator": "FastDiff",
+        "total": 667,
+        "train": 332,
+        "val": 335
+      },
+      {
+        "label": "fake",
+        "generator_type": "NV",
+        "generator": "FullBandMelGAN",
+        "total": 667,
+        "train": 303,
+        "val": 364
+      },
+      {
+        "label": "fake",
+        "generator_type": "NV",
+        "generator": "HifiGAN",
+        "total": 667,
+        "train": 330,
+        "val": 337
+      },
+      {
+        "label": "fake",
+        "generator_type": "NV",
+        "generator": "MelGAN",
+        "total": 667,
+        "train": 295,
+        "val": 372
+      },
+      {
+        "label": "fake",
+        "generator_type": "NV",
+        "generator": "ParallelWaveGAN",
+        "total": 667,
+        "train": 329,
+        "val": 338
+      },
+      {
+        "label": "fake",
+        "generator_type": "NV",
+        "generator": "StyleMelGAN",
+        "total": 667,
+        "train": 369,
+        "val": 298
+      },
+      {
+        "label": "fake",
+        "generator_type": "NV",
+        "generator": "WaveGlow",
+        "total": 667,
+        "train": 311,
+        "val": 356
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "ChatTTS",
+        "total": 667,
+        "train": 583,
+        "val": 84
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "CosyVoice",
+        "total": 667,
+        "train": 597,
+        "val": 70
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "DiffGANTTS",
+        "total": 667,
+        "train": 596,
+        "val": 71
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "FastSpeech2",
+        "total": 667,
+        "train": 583,
+        "val": 84
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "FireRedTTS",
+        "total": 667,
+        "train": 0,
+        "val": 667
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "FishSpeech",
+        "total": 667,
+        "train": 572,
+        "val": 95
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "GlowTTS",
+        "total": 667,
+        "train": 593,
+        "val": 74
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "MeloTTS",
+        "total": 667,
+        "train": 596,
+        "val": 71
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "ParlerTTS",
+        "total": 667,
+        "train": 602,
+        "val": 65
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "PortaSpeech",
+        "total": 667,
+        "train": 588,
+        "val": 79
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "ProDiffTTS",
+        "total": 667,
+        "train": 583,
+        "val": 84
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "StyleTTS2",
+        "total": 667,
+        "train": 588,
+        "val": 79
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "Tacotron2",
+        "total": 666,
+        "train": 585,
+        "val": 81
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "Tortoise",
+        "total": 666,
+        "train": 622,
+        "val": 44
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "WaveNet",
+        "total": 666,
+        "train": 589,
+        "val": 77
+      },
+      {
+        "label": "fake",
+        "generator_type": "VC",
+        "generator": "CosyVoice",
+        "total": 666,
+        "train": 389,
+        "val": 277
+      },
+      {
+        "label": "fake",
+        "generator_type": "VC",
+        "generator": "FishSpeech",
+        "total": 666,
+        "train": 366,
+        "val": 300
+      },
+      {
+        "label": "fake",
+        "generator_type": "VC",
+        "generator": "GPTSoVITS",
+        "total": 666,
+        "train": 397,
+        "val": 269
+      },
+      {
+        "label": "fake",
+        "generator_type": "VC",
+        "generator": "OpenVoice",
+        "total": 666,
+        "train": 363,
+        "val": 303
+      },
+      {
+        "label": "fake",
+        "generator_type": "VC",
+        "generator": "OpenVoiceTTS",
+        "total": 666,
+        "train": 375,
+        "val": 291
+      },
+      {
+        "label": "fake",
+        "generator_type": "VC",
+        "generator": "SeedVC",
+        "total": 666,
+        "train": 666,
+        "val": 0
+      },
+      {
+        "label": "fake",
+        "generator_type": "VC",
+        "generator": "StarGAN",
+        "total": 666,
+        "train": 348,
+        "val": 318
+      },
+      {
+        "label": "real",
+        "generator_type": "none",
+        "generator": "none",
+        "total": 20000,
+        "train": 13738,
+        "val": 6262
+      }
+    ]
+  },
+  "fireredtts_validation_audit": {
+    "fireredtts_clips": 667,
+    "fireredtts_connected_groups": 630,
+    "total_clips_in_fireredtts_groups": 8828,
+    "linked_non_fireredtts_clips": 8161,
+    "linked_non_fireredtts_by_label": {
+      "fake": 5595,
+      "real": 2566
+    },
+    "linked_non_fireredtts_by_corpus": {
+      "BD": 5595,
+      "VCTK": 1512,
+      "LibriTTS": 1054
+    },
+    "linked_non_fireredtts_by_generator_type": {
+      "NV": 2779,
+      "none": 2566,
+      "VC": 1758,
+      "TTS": 1058
+    }
+  },
+  "vc_target_monitoring": {
+    "policy": "Policy B \u2014 Source+Utterance Disjoint, Target-Monitored (non-bridging)",
+    "unique_vc_target_speakers": 29,
+    "seedvc_single_target_limitation": "All 666 SeedVC clips synthesize target speaker LT0103 (ref 103_1241_000000_000001); 100% assigned to train.",
+    "vc_targets_in_both_train_and_val_count": 29,
+    "per_vc_target_speaker": [
+      {
+        "vc_target_speaker_id": "LT0103",
+        "total": 864,
+        "train": 783,
+        "val": 81,
+        "generators": [
+          "CosyVoice",
+          "FishSpeech",
+          "OpenVoiceTTS",
+          "SeedVC"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "LT1034",
+        "total": 141,
+        "train": 87,
+        "val": 54,
+        "generators": [
+          "CosyVoice",
+          "FishSpeech",
+          "OpenVoice",
+          "OpenVoiceTTS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "LT1040",
+        "total": 103,
+        "train": 67,
+        "val": 36,
+        "generators": [
+          "GPTSoVITS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "LT1069",
+        "total": 131,
+        "train": 89,
+        "val": 42,
+        "generators": [
+          "CosyVoice",
+          "FishSpeech",
+          "OpenVoice",
+          "OpenVoiceTTS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "LT1098",
+        "total": 187,
+        "train": 114,
+        "val": 73,
+        "generators": [
+          "CosyVoice",
+          "GPTSoVITS",
+          "OpenVoice",
+          "OpenVoiceTTS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "LT1116",
+        "total": 186,
+        "train": 120,
+        "val": 66,
+        "generators": [
+          "CosyVoice",
+          "GPTSoVITS",
+          "OpenVoice",
+          "OpenVoiceTTS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "LT1183",
+        "total": 189,
+        "train": 126,
+        "val": 63,
+        "generators": [
+          "CosyVoice",
+          "FishSpeech",
+          "GPTSoVITS",
+          "OpenVoice",
+          "OpenVoiceTTS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "LT1235",
+        "total": 171,
+        "train": 105,
+        "val": 66,
+        "generators": [
+          "CosyVoice",
+          "FishSpeech",
+          "OpenVoice",
+          "OpenVoiceTTS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "LT1334",
+        "total": 157,
+        "train": 102,
+        "val": 55,
+        "generators": [
+          "CosyVoice",
+          "FishSpeech",
+          "OpenVoice",
+          "OpenVoiceTTS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "LT1355",
+        "total": 162,
+        "train": 97,
+        "val": 65,
+        "generators": [
+          "CosyVoice",
+          "FishSpeech",
+          "OpenVoice",
+          "OpenVoiceTTS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "LT1502",
+        "total": 103,
+        "train": 72,
+        "val": 31,
+        "generators": [
+          "CosyVoice",
+          "OpenVoice",
+          "OpenVoiceTTS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0228",
+        "total": 69,
+        "train": 36,
+        "val": 33,
+        "generators": [
+          "StarGAN"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0229",
+        "total": 168,
+        "train": 78,
+        "val": 90,
+        "generators": [
+          "CosyVoice",
+          "FishSpeech",
+          "OpenVoice",
+          "OpenVoiceTTS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0230",
+        "total": 66,
+        "train": 32,
+        "val": 34,
+        "generators": [
+          "StarGAN"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0231",
+        "total": 109,
+        "train": 39,
+        "val": 70,
+        "generators": [
+          "CosyVoice",
+          "FishSpeech",
+          "OpenVoice",
+          "OpenVoiceTTS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0232",
+        "total": 118,
+        "train": 59,
+        "val": 59,
+        "generators": [
+          "CosyVoice",
+          "FishSpeech",
+          "OpenVoice",
+          "OpenVoiceTTS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0233",
+        "total": 68,
+        "train": 35,
+        "val": 33,
+        "generators": [
+          "StarGAN"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0236",
+        "total": 206,
+        "train": 99,
+        "val": 107,
+        "generators": [
+          "FishSpeech",
+          "OpenVoice",
+          "OpenVoiceTTS",
+          "StarGAN"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0238",
+        "total": 68,
+        "train": 41,
+        "val": 27,
+        "generators": [
+          "OpenVoice",
+          "OpenVoiceTTS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0239",
+        "total": 342,
+        "train": 173,
+        "val": 169,
+        "generators": [
+          "CosyVoice",
+          "FishSpeech",
+          "GPTSoVITS",
+          "OpenVoice",
+          "OpenVoiceTTS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0240",
+        "total": 275,
+        "train": 139,
+        "val": 136,
+        "generators": [
+          "CosyVoice",
+          "FishSpeech",
+          "GPTSoVITS",
+          "OpenVoice",
+          "OpenVoiceTTS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0241",
+        "total": 183,
+        "train": 103,
+        "val": 80,
+        "generators": [
+          "CosyVoice",
+          "GPTSoVITS",
+          "OpenVoice",
+          "OpenVoiceTTS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0243",
+        "total": 71,
+        "train": 42,
+        "val": 29,
+        "generators": [
+          "StarGAN"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0244",
+        "total": 215,
+        "train": 108,
+        "val": 107,
+        "generators": [
+          "GPTSoVITS",
+          "OpenVoice",
+          "OpenVoiceTTS",
+          "StarGAN"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0245",
+        "total": 59,
+        "train": 31,
+        "val": 28,
+        "generators": [
+          "OpenVoice",
+          "OpenVoiceTTS"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0254",
+        "total": 64,
+        "train": 31,
+        "val": 33,
+        "generators": [
+          "StarGAN"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0258",
+        "total": 66,
+        "train": 33,
+        "val": 33,
+        "generators": [
+          "StarGAN"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0259",
+        "total": 57,
+        "train": 32,
+        "val": 25,
+        "generators": [
+          "StarGAN"
+        ]
+      },
+      {
+        "vc_target_speaker_id": "VC0273",
+        "total": 64,
+        "train": 31,
+        "val": 33,
+        "generators": [
+          "StarGAN"
+        ]
+      }
+    ]
+  },
+  "seedvc_and_commonvoice_linkage": {
+    "seedvc_total_clips": 666,
+    "seedvc_split_counts": {
+      "train": 666
+    },
+    "seedvc_unique_atomic_groups": 666,
+    "commonvoice_total_clips": 14000,
+    "commonvoice_split_counts": {
+      "train": 10304,
+      "val": 3696
+    },
+    "commonvoice_linked_to_seedvc_count": 170,
+    "commonvoice_linked_to_seedvc_splits": {
+      "train": 170
+    },
+    "commonvoice_unlinked_pure_singletons_available": 13830,
+    "commonvoice_unlinked_sampled_to_val": 3696,
+    "commonvoice_unlinked_kept_in_train": 10134
+  },
+  "leakage_checks": {
+    "split_group_id_disjoint": {
+      "passed": true,
+      "overlap_count": 0,
+      "sample_overlaps": []
+    },
+    "source_clip_id_disjoint": {
+      "passed": true,
+      "overlap_count": 0,
+      "sample_overlaps": []
+    },
+    "true_canonical_utterance_disjoint": {
+      "passed": true,
+      "overlap_count": 0,
+      "sample_overlaps": []
+    },
+    "exact_dup_group_edg_disjoint": {
+      "passed": true,
+      "overlap_count": 0,
+      "sample_overlaps": []
+    },
+    "near_dup_group_ndg_disjoint": {
+      "passed": true,
+      "overlap_count": 0,
+      "sample_overlaps": []
+    },
+    "real_nv_speaker_disjoint": {
+      "passed": true,
+      "overlap_count": 0,
+      "sample_overlaps": []
+    },
+    "vc_source_speaker_disjoint": {
+      "passed": true,
+      "overlap_count": 0,
+      "sample_overlaps": []
+    },
+    "fireredtts_entirely_in_val": {
+      "passed": true,
+      "train_count": 0,
+      "val_count": 667
+    },
+    "seedvc_atomic_with_linked_utterances": {
+      "passed": true,
+      "seedvc_splits": {
+        "train": 666
+      }
+    },
+    "no_test_split_created": {
+      "passed": true,
+      "unique_splits": [
+        "train",
+        "val"
+      ]
+    }
+  },
+  "missing_or_ambiguous_provenance": {
+    "commonvoice_real_unavailable_speaker_id": 14000,
+    "seedvc_unavailable_source_speaker_id": 666,
+    "step2_exact_dup_nv_conflict_rows": 16,
+    "step2_exact_dup_nv_conflict_splits": {
+      "val": 10,
+      "train": 6
+    },
+    "provenance_anomaly_rows": [
+      {
+        "source_clip_id": "BD/OpenVoice_VC/VCTK/p240_003/tmp_cn.wav",
+        "split": "train",
+        "split_group_id": "SF_GRP_04429",
+        "generator_type": "VC",
+        "generator": "OpenVoiceTTS",
+        "provenance_anomaly_flag": "vc_nonstandard_source_stem:tmp_cn"
+      },
+      {
+        "source_clip_id": "BD/Tortoise/Voice_emma_LibriTTS_1/1.wav",
+        "split": "train",
+        "split_group_id": "SF_GRP_07006",
+        "generator_type": "TTS",
+        "generator": "Tortoise",
+        "provenance_anomaly_flag": "tts_nonstandard_stem:1"
+      }
+    ]
+  },
+  "outputs": {
+    "step3a_split_manifest_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step3a_split_manifest.csv",
+    "log_path": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\logs\\speechfake_step3a_grouping_split_20261211_042254.log"
+  }
+}

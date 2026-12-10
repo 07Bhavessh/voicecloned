@@ -232,3 +232,50 @@ def test_speechfake_stage3_reconciliation_invariants() -> None:
     assert i5["graph_3_vc_source_speaker_identity"]["largest_component_size"] == 49
     assert i5["graph_4_vc_target_speaker_identity"]["largest_component_size"] == 864
     assert i5["graph_5_tts_text_origin_speaker_not_acoustic"]["largest_component_size"] == 77
+
+
+def test_speechfake_step3a_split_invariants() -> None:
+    cfg = load_config()
+    proc_dir = resolve_path(cfg["paths"]["processed_data_dir"])
+    assert not (proc_dir / "speechfake_step3_windows").exists()
+
+    s3a_path = PROJECT_ROOT / "manifests" / "speechfake_step3a_split_manifest.csv"
+    s3a_rep_path = PROJECT_ROOT / "manifests" / "speechfake_step3a_split_report.json"
+    v2_path = PROJECT_ROOT / "manifests" / "speechfake_step2_v2_manifest.csv"
+    for p in (s3a_path, s3a_rep_path, v2_path):
+        assert p.exists(), f"Missing {p}"
+
+    df = pd.read_csv(s3a_path, keep_default_na=False)
+    v2 = pd.read_csv(v2_path, keep_default_na=False)
+    assert len(df) == 40000
+    assert (v2["split"] == "").all()
+    assert set(df["split"].unique()) == {"train", "val"}
+
+    tr = df[df["split"] == "train"]
+    va = df[df["split"] == "val"]
+    assert len(tr) == 27476 and (tr["label"] == "real").sum() == 13738 and (tr["label"] == "fake").sum() == 13738
+    assert len(va) == 12524 and (va["label"] == "real").sum() == 6262 and (va["label"] == "fake").sum() == 6262
+
+    assert (tr["generator"] == "FireRedTTS").sum() == 0
+    assert (va["generator"] == "FireRedTTS").sum() == 667
+    assert (tr["generator"] == "SeedVC").sum() == 666
+    assert (va["generator"] == "SeedVC").sum() == 0
+
+    ignore = {"", "unavailable", "none", "singleton", "1", "tmp_cn"}
+    for col in (
+        "split_group_id",
+        "source_clip_id",
+        "true_canonical_utterance_id",
+        "exact_dup_group_id",
+        "near_duplicate_group_id",
+        "real_nv_speaker_id",
+        "vc_source_speaker_id",
+    ):
+        s_tr = set(tr[col]) - ignore
+        s_va = set(va[col]) - ignore
+        assert len(s_tr & s_va) == 0, f"Cross-split leakage in {col}: {list(s_tr & s_va)[:5]}"
+
+    rep = json.loads(s3a_rep_path.read_text(encoding="utf-8"))
+    assert rep["atomic_groups_summary"]["total_atomic_groups"] == 21934
+    assert rep["atomic_groups_summary"]["component_size_distribution"]["max_size"] == 168
+    assert all(v["passed"] for v in rep["leakage_checks"].values())
