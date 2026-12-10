@@ -1,0 +1,165 @@
+{
+  "dataset": "speechfake",
+  "source_dataset": "inclusionAI/SPEECHFAKE",
+  "license": "CC BY 4.0",
+  "target_full_clips": {
+    "total": 100000,
+    "real": 50000,
+    "fake": 50000
+  },
+  "sample_total_rows": 992,
+  "label_counts": {
+    "real": 500,
+    "fake": 492
+  },
+  "corpus_counts": {
+    "BD": 492,
+    "CommonVoice": 300,
+    "LibriTTS": 100,
+    "VCTK": 100
+  },
+  "generator_type_counts": {
+    "none": 500,
+    "TTS": 252,
+    "NV": 128,
+    "VC": 112
+  },
+  "generator_counts": {
+    "BigVGAN": 17,
+    "ChatTTS": 17,
+    "CosyVoice": 33,
+    "DiffGANTTS": 17,
+    "FastDiff": 17,
+    "FastSpeech2": 17,
+    "FireRedTTS": 17,
+    "FishSpeech": 33,
+    "FullBandMelGAN": 9,
+    "GPTSoVITS": 16,
+    "GlowTTS": 17,
+    "HifiGAN": 17,
+    "MelGAN": 17,
+    "MeloTTS": 17,
+    "OpenVoice": 16,
+    "OpenVoiceTTS": 16,
+    "ParallelWaveGAN": 17,
+    "ParlerTTS": 17,
+    "PortaSpeech": 17,
+    "ProDiffTTS": 17,
+    "SeedVC": 16,
+    "StarGAN": 16,
+    "StyleMelGAN": 17,
+    "StyleTTS2": 17,
+    "Tacotron2": 16,
+    "Tortoise": 16,
+    "WaveGlow": 17,
+    "WaveNet": 16,
+    "none": 500
+  },
+  "speaker_id_type_counts": {
+    "genuine_human": 440,
+    "unavailable": 300,
+    "synthetic_preset": 252
+  },
+  "sample_rows_with_overlapping_speaker": 350,
+  "sample_rate_counts": {
+    "16000": 992
+  },
+  "language_counts": {
+    "en": 992
+  },
+  "unmatched_sample_files": [],
+  "non_english_sample_files": [],
+  "questionable_counts_by_flag": {
+    "short_lt_1.0s": 16,
+    "quiet_lt_-40dBFS": 7,
+    "long_gt_20s": 6,
+    "near_silent_lt_-50dBFS|long_gt_20s": 2,
+    "quiet_lt_-40dBFS|long_gt_20s": 1,
+    "near_silent_lt_-50dBFS": 1
+  },
+  "questionable_total_rows": 33,
+  "rows_dropped": 0,
+  "speaker_overlap_summary": {
+    "full_catalog_unique_known_speakers": 406,
+    "full_catalog_by_speaker_id_type": {
+      "genuine_human": 356,
+      "synthetic_preset": 50
+    },
+    "full_catalog_real_only_speakers": 138,
+    "full_catalog_fake_only_speakers": 50,
+    "full_catalog_overlapping_real_and_fake_speakers": 218,
+    "full_catalog_overlapping_real_clips": 32306,
+    "full_catalog_overlapping_fake_clips": 694530,
+    "sample_unique_real_speakers": 142,
+    "sample_unique_fake_speakers": 142,
+    "sample_overlapping_real_and_fake_speakers": 50,
+    "sample_overlapping_speaker_ids": [
+      "LT0032",
+      "LT0196",
+      "LT0250",
+      "LT0254",
+      "LT0460",
+      "LT1088",
+      "LT1246",
+      "LT1355",
+      "LT1578",
+      "LT1624",
+      "LT2436",
+      "LT2836",
+      "LT3240",
+      "LT3242",
+      "LT3486",
+      "LT3664",
+      "LT3830",
+      "LT3983",
+      "LT4018",
+      "LT4051",
+      "LT5022",
+      "LT5104",
+      "LT5322",
+      "LT5561",
+      "LT6064",
+      "VC0229",
+      "VC0230",
+      "VC0232",
+      "VC0234",
+      "VC0236",
+      "VC0238",
+      "VC0239",
+      "VC0240",
+      "VC0241",
+      "VC0244",
+      "VC0247",
+      "VC0250",
+      "VC0253",
+      "VC0254",
+      "VC0257",
+      "VC0259",
+      "VC0262",
+      "VC0264",
+      "VC0266",
+      "VC0268",
+      "VC0271",
+      "VC0272",
+      "VC0273",
+      "VC0274",
+      "VC0275"
+    ],
+    "limitations": {
+      "CommonVoice": "50,000 English real clips have NO speaker IDs (all '-' -> marked 'unavailable'); speaker separation cannot be guaranteed for CommonVoice in Stage 6.",
+      "EdgeTTS": "20,000 MD/EdgeTTS English fake clips have NO speaker IDs (all '-' -> marked 'unavailable').",
+      "TTS_presets": "Single-voice TTS preset IDs (e.g., TTS018 shared across 7 TTS models) are tagged 'synthetic_preset', distinct from genuine human speaker IDs ('LT*', 'VC*')."
+    }
+  },
+  "candidate_pool_totals": {
+    "real_en_available": 109242,
+    "fake_bd_en_available": 1476207,
+    "fake_md_edgetts_en_available": 20000
+  },
+  "outputs": {
+    "manifest_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_manifest.csv",
+    "speaker_overlap_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_speaker_overlap.csv",
+    "questionable_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_questionable_records.csv",
+    "candidate_pool_json": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_candidate_pool_audit.json"
+  }
+}

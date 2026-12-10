@@ -1,0 +1,70 @@
+{
+  "dataset": "audeter",
+  "source_dataset": "wqz995/AUDETER",
+  "license": "CC BY-NC-ND 4.0",
+  "license_restrictions": "NonCommercial (no commercial use) and NoDerivatives (no redistribution of modified/resampled/segmented derivatives).",
+  "target_full_clips": 50000,
+  "sample_total_rows": 984,
+  "label_counts": {
+    "fake": 984
+  },
+  "corpus_counts": {
+    "audiobook": 252,
+    "celebrity": 252,
+    "us_congress": 252,
+    "crowdsource": 228
+  },
+  "generator_type_counts": {
+    "tts": 528,
+    "vocoders": 456
+  },
+  "generator_counts": {
+    "bark": 48,
+    "bigvgan": 36,
+    "bigvsan": 48,
+    "chattts": 48,
+    "cosyvoice": 48,
+    "f5_tts": 48,
+    "fish_speech": 48,
+    "full_band_melgan": 48,
+    "hifigan": 48,
+    "melgan": 48,
+    "multi_band_melgan": 48,
+    "openvoice": 48,
+    "parallel_wavegan": 48,
+    "sparktts": 48,
+    "style_melgan": 48,
+    "univnet": 48,
+    "vits": 48,
+    "vocos": 36,
+    "xtts": 48,
+    "yourtts": 48,
+    "zonos": 48
+  },
+  "speaker_id_counts": {
+    "unavailable": 984
+  },
+  "sample_rate_counts": {
+    "22050": 384,
+    "24000": 312,
+    "16000": 144,
+    "44100": 144
+  },
+  "subtype_counts": {
+    "PCM_16": 744,
+    "FLOAT": 240
+  },
+  "waveform_language_verified": false,
+  "language_audit_note": "All 4 source corpora are English-based per arXiv:2509.04345 Sec 3.2.1 & Table 11, but .tar shards contain no language metadata and individual waveform language verification has NOT been performed.",
+  "questionable_counts_by_flag": {
+    "long_gt_20s": 29,
+    "short_lt_1.0s": 25,
+    "quiet_lt_-40dBFS": 6,
+    "quiet_lt_-40dBFS|short_lt_1.0s": 2,
+    "quiet_lt_-40dBFS|long_gt_20s": 1
+  },
+  "questionable_total_rows": 63,
+  "rows_dropped": 0,
+  "manifest_path": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\audeter_manifest.csv",
+  "questionable_csv_path": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\audeter_questionable_records.csv"
+}

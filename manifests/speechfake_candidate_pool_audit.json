@@ -1,0 +1,97 @@
+{
+  "real_by_corpus": {
+    "CommonVoice": 50000,
+    "LibriTTS": 30080,
+    "VCTK": 29162
+  },
+  "fake_bd_models_count": 28,
+  "fake_bd_by_model": {
+    "BigVGAN": 40000,
+    "ChatTTS": 58275,
+    "CosyVoice": 102423,
+    "DiffGANTTS": 40000,
+    "FastDiff": 40000,
+    "FastSpeech2": 20000,
+    "FireRedTTS": 12601,
+    "FishSpeech": 41859,
+    "FullBandMelGAN": 59769,
+    "GPTSoVITS": 20187,
+    "GlowTTS": 40000,
+    "HifiGAN": 119215,
+    "MelGAN": 79595,
+    "MeloTTS": 57982,
+    "OpenVoice": 55009,
+    "OpenVoiceTTS": 58000,
+    "ParallelWaveGAN": 79606,
+    "ParlerTTS": 36107,
+    "PortaSpeech": 30417,
+    "ProDiffTTS": 40000,
+    "SeedVC": 19990,
+    "StarGAN": 32137,
+    "StyleMelGAN": 12758,
+    "StyleTTS2": 27211,
+    "Tacotron2": 20006,
+    "Tortoise": 295746,
+    "WaveGlow": 17320,
+    "WaveNet": 19994
+  },
+  "fake_md_edgetts_count": 20000,
+  "excluded_csvs": [
+    {
+      "csv": "Real/Aishell1.csv",
+      "reason": "0 language=='en' rows",
+      "total_rows": 30484
+    },
+    {
+      "csv": "Real/Aishell3.csv",
+      "reason": "0 language=='en' rows",
+      "total_rows": 31696
+    },
+    {
+      "csv": "BD/TTS_GradTTS.csv",
+      "reason": "0 language=='en' rows (languages={'zh': 39999})",
+      "total_rows": 39999
+    },
+    {
+      "csv": "BD/TTS_VITS.csv",
+      "reason": "0 language=='en' rows (languages={'zh': 40000})",
+      "total_rows": 40000
+    },
+    {
+      "csv": "MD/TTS_CosyVoice_en.csv",
+      "reason": "Excluded: duplicate pointer to BD/ files already included from BD/*.csv"
+    },
+    {
+      "csv": "MD/TTS_FishSpeech_en.csv",
+      "reason": "Excluded: duplicate pointer to BD/ files already included from BD/*.csv"
+    },
+    {
+      "csv": "MD/TTS_MeloTTS_en.csv",
+      "reason": "Excluded: mislabels 34,825 zh clips as en (use BD/TTS_MeloTTS.csv filtered by language=='en')"
+    },
+    {
+      "csv": "MD/VC_GPTSoVITS_en.csv",
+      "reason": "Excluded: duplicate pointer to BD/ files already included from BD/*.csv"
+    },
+    {
+      "csv": "MD/VC_OpenVoice_en.csv",
+      "reason": "Excluded: duplicate pointer to BD/ files already included from BD/*.csv"
+    },
+    {
+      "csv": "MD/VC_OpenVoice_ja.csv",
+      "reason": "Excluded: duplicate pointer to BD/ files already included from BD/*.csv"
+    },
+    {
+      "csv": "MD/VC_OpenVoice_ko.csv",
+      "reason": "Excluded: duplicate pointer to BD/ files already included from BD/*.csv"
+    },
+    {
+      "csv": "MD/VC_OpenVoice_zh.csv",
+      "reason": "Excluded: duplicate pointer to BD/ files already included from BD/*.csv"
+    },
+    {
+      "csv": "MD/VC_SeedVC_en.csv",
+      "reason": "Excluded: duplicate pointer to BD/ files already included from BD/*.csv"
+    }
+  ]
+}
