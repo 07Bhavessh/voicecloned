@@ -10,6 +10,8 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
+from scripts.common import load_config, resolve_path
+
 
 def test_speechfake_40k_manifest_and_reports() -> None:
     selected_path = PROJECT_ROOT / "manifests" / "speechfake_selected_ids.csv"
@@ -133,3 +135,52 @@ def test_speechfake_step2_v2_refill_invariants() -> None:
     rep = json.loads(v2_rep_path.read_text(encoding="utf-8"))
     assert rep["v2_total_rows"] == 40000
     assert rep["stream_quota_mismatches_vs_original"] == {}
+
+
+def test_speechfake_stage3_overlap_audit_invariants() -> None:
+    cfg = load_config()
+    proc_dir = resolve_path(cfg["paths"]["processed_data_dir"])
+    assert not (proc_dir / "speechfake_step3_windows").exists()
+
+    dur_path = PROJECT_ROOT / "manifests" / "speechfake_duration_analysis_report.json"
+    rep_path = PROJECT_ROOT / "manifests" / "speechfake_stage3_overlap_report.json"
+    ov_path = PROJECT_ROOT / "manifests" / "speechfake_stage3_overlap_manifest.csv"
+    spk_path = PROJECT_ROOT / "manifests" / "speechfake_stage3_speaker_overlap.csv"
+    utt_path = PROJECT_ROOT / "manifests" / "speechfake_stage3_utterance_overlap.csv"
+    cross_path = PROJECT_ROOT / "manifests" / "speechfake_stage3_cross_generator_overlap.csv"
+    uflag_path = PROJECT_ROOT / "manifests" / "speechfake_stage3_uncertainty_flags.csv"
+    for p in (dur_path, rep_path, ov_path, spk_path, utt_path, cross_path, uflag_path):
+        assert p.exists(), f"Missing {p}"
+
+    df = pd.read_csv(ov_path, keep_default_na=False)
+    assert len(df) == 40000
+    assert (df["label"] == "real").sum() == 20000
+    assert (df["label"] == "fake").sum() == 20000
+    assert (df["split"] == "").all()
+
+    cv = df[df["corpus"] == "CommonVoice"]
+    assert len(cv) == 14000
+    assert (cv["acoustic_target_speaker_id"] == "unavailable").all()
+
+    tts = df[df["generator_type"] == "TTS"]
+    assert len(tts) == 10002
+    assert (tts["acoustic_target_speaker_type"] == "synthetic_preset").all()
+    assert (tts["acoustic_source_speaker_id"] == "none").all()
+
+    svc = df[df["generator"] == "SeedVC"]
+    assert len(svc) == 666
+    assert (svc["acoustic_target_speaker_id"] == "LT0103").all()
+    assert (svc["acoustic_source_speaker_id"] == "unavailable").all()
+    assert svc["true_canonical_utterance_id"].str.startswith("common_voice_en_").all()
+
+    sg = df[df["generator"] == "StarGAN"]
+    assert len(sg) == 666
+    assert (sg["acoustic_source_speaker_type"] == "genuine_human").all()
+    assert (sg["acoustic_target_speaker_type"] == "genuine_human").all()
+
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    assert rep["speaker_overlap_across_real_and_fake"]["real_and_recorded_fake_speaker_id_only"] == 204
+    assert rep["speaker_overlap_across_real_and_fake"]["real_and_any_fake_acoustic_human_speaker"] == 341
+    assert rep["seedvc_source_and_target_audit"]["seedvc_source_utterances_also_in_real_commonvoice_40k"] == 170
+    assert rep["canonical_utterance_and_step2_ndg_reconciliation"]["stage3_true_canonical_multi_member_groups"] == 3995
+    assert rep["canonical_utterance_and_step2_ndg_reconciliation"]["stage3_utterance_groups_missed_by_step2_ndg"] == 686

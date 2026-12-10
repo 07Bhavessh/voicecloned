@@ -1,0 +1,290 @@
+{
+  "stage": "Stage 3 \u2014 SpeechFake Speaker, SeedVC, Utterance & Cross-Generator Overlap Audit",
+  "status": "read_only_audit_complete_waiting_for_stage4_approval",
+  "source_manifest": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step2_v2_manifest.csv",
+  "preserved_duration_report": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_duration_analysis_report.json",
+  "total_clips": 40000,
+  "label_counts": {
+    "fake": 20000,
+    "real": 20000
+  },
+  "voice_role_counts": {
+    "genuine_human_unidentified": 14000,
+    "synthetic_preset_tts": 10002,
+    "genuine_human": 6000,
+    "vocoded_human": 5336,
+    "vc_dual_human_identities": 3995,
+    "vc_target_known_source_unavailable": 666,
+    "vc_target_known_source_unresolved": 1
+  },
+  "speaker_identity_distinction": {
+    "unique_genuine_human_speakers_total": 519,
+    "unique_synthetic_tts_presets_total": 50,
+    "tts_presets_shared_across_multiple_generators": [
+      {
+        "speaker_id": "TTS018",
+        "tts_acoustic_preset_clips": 4667,
+        "generators": "TTS|DiffGANTTS|TTS|FastSpeech2|TTS|GlowTTS|TTS|PortaSpeech|TTS|ProDiffTTS|TTS|Tacotron2|TTS|WaveNet"
+      }
+    ],
+    "real_clips_with_known_human_speaker": 6000,
+    "real_clips_speaker_unavailable_commonvoice": 14000,
+    "fake_clips_with_known_involved_human_speaker": 9998,
+    "fake_tts_clips_with_text_source_human_speaker": 10001
+  },
+  "speaker_overlap_across_real_and_fake": {
+    "real_and_recorded_fake_speaker_id_only": 204,
+    "real_and_any_fake_acoustic_human_speaker": 341,
+    "hidden_vc_source_or_stargan_target_speakers_missed_by_naive_check": 137,
+    "real_and_nv_speaker_overlap": 203,
+    "real_and_vc_target_speaker_overlap": 29,
+    "real_and_vc_source_speaker_overlap": 334,
+    "real_and_tts_text_origin_speaker_overlap": 338,
+    "vc_cross_speaker_clips_where_source_ne_target": 3963
+  },
+  "seedvc_source_and_target_audit": {
+    "seedvc_total_clips": 666,
+    "unique_target_speakers": {
+      "LT0103": 666
+    },
+    "unique_target_ref_utterances": {
+      "103_1241_000000_000001": 666
+    },
+    "source_corpus": "CommonVoice (common_voice_en_*)",
+    "unique_source_utterances": 666,
+    "source_speaker_ids_available": 0,
+    "source_speaker_ids_unavailable": 666,
+    "seedvc_source_utterances_also_in_real_commonvoice_40k": 170,
+    "seedvc_source_utterances_also_in_any_other_stream": 170,
+    "seedvc_target_ref_utterance_present_in_40k": false,
+    "seedvc_shared_with_real_cv_step2_ndg_coverage": 170
+  },
+  "canonical_utterance_and_step2_ndg_reconciliation": {
+    "rows_updated_by_true_canonical_normalization": 2920,
+    "rows_updated_by_stream": {
+      "NV|FullBandMelGAN": 444,
+      "NV|HifiGAN": 443,
+      "NV|MelGAN": 351,
+      "NV|ParallelWaveGAN": 349,
+      "NV|StyleMelGAN": 667,
+      "VC|StarGAN": 666
+    },
+    "step2_canonical_multi_member_groups": 3312,
+    "stage3_true_canonical_multi_member_groups": 3995,
+    "step2_ndg_groups_total": 3316,
+    "stage3_utterance_groups_missed_by_step2_ndg": 686,
+    "stage3_cross_label_real_fake_utterance_groups": 1754,
+    "vc_unique_target_ref_utterances_zero_shot": 23,
+    "vc_target_ref_utterance_cross_links": 1455
+  },
+  "cross_generator_overlap_summary": {
+    "total_overlapping_stream_pairs": 475,
+    "cross_label_stream_pairs_with_shared_utterance": 58,
+    "cross_label_stream_pairs_with_shared_human_speaker": 28,
+    "fake_fake_stream_pairs_with_shared_utterance": 402,
+    "top_10_cross_label_utterance_overlaps": [
+      {
+        "stream_a": "FAKE|VC|SeedVC",
+        "stream_b": "REAL|CommonVoice",
+        "is_cross_label": true,
+        "shared_true_canonical_utterances": 170,
+        "shared_involved_human_speakers": 0
+      },
+      {
+        "stream_a": "FAKE|NV|StyleMelGAN",
+        "stream_b": "REAL|LibriTTS",
+        "is_cross_label": true,
+        "shared_true_canonical_utterances": 78,
+        "shared_involved_human_speakers": 98
+      },
+      {
+        "stream_a": "FAKE|VC|StarGAN",
+        "stream_b": "REAL|LibriTTS",
+        "is_cross_label": true,
+        "shared_true_canonical_utterances": 52,
+        "shared_involved_human_speakers": 129
+      },
+      {
+        "stream_a": "FAKE|TTS|ParlerTTS",
+        "stream_b": "REAL|VCTK",
+        "is_cross_label": true,
+        "shared_true_canonical_utterances": 51,
+        "shared_involved_human_speakers": 0
+      },
+      {
+        "stream_a": "FAKE|TTS|PortaSpeech",
+        "stream_b": "REAL|VCTK",
+        "is_cross_label": true,
+        "shared_true_canonical_utterances": 51,
+        "shared_involved_human_speakers": 0
+      },
+      {
+        "stream_a": "FAKE|TTS|FastSpeech2",
+        "stream_b": "REAL|LibriTTS",
+        "is_cross_label": true,
+        "shared_true_canonical_utterances": 49,
+        "shared_involved_human_speakers": 0
+      },
+      {
+        "stream_a": "FAKE|TTS|WaveNet",
+        "stream_b": "REAL|LibriTTS",
+        "is_cross_label": true,
+        "shared_true_canonical_utterances": 48,
+        "shared_involved_human_speakers": 0
+      },
+      {
+        "stream_a": "FAKE|VC|CosyVoice",
+        "stream_b": "REAL|LibriTTS",
+        "is_cross_label": true,
+        "shared_true_canonical_utterances": 46,
+        "shared_involved_human_speakers": 184
+      },
+      {
+        "stream_a": "FAKE|VC|OpenVoice",
+        "stream_b": "REAL|VCTK",
+        "is_cross_label": true,
+        "shared_true_canonical_utterances": 46,
+        "shared_involved_human_speakers": 107
+      },
+      {
+        "stream_a": "FAKE|TTS|ChatTTS",
+        "stream_b": "REAL|LibriTTS",
+        "is_cross_label": true,
+        "shared_true_canonical_utterances": 41,
+        "shared_involved_human_speakers": 0
+      }
+    ],
+    "top_10_fake_fake_utterance_overlaps": [
+      {
+        "stream_a": "FAKE|VC|GPTSoVITS",
+        "stream_b": "FAKE|VC|OpenVoiceTTS",
+        "is_cross_label": false,
+        "shared_true_canonical_utterances": 20,
+        "shared_involved_human_speakers": 224
+      },
+      {
+        "stream_a": "FAKE|TTS|FastSpeech2",
+        "stream_b": "FAKE|TTS|FireRedTTS",
+        "is_cross_label": false,
+        "shared_true_canonical_utterances": 20,
+        "shared_involved_human_speakers": 0
+      },
+      {
+        "stream_a": "FAKE|NV|ParallelWaveGAN",
+        "stream_b": "FAKE|TTS|FishSpeech",
+        "is_cross_label": false,
+        "shared_true_canonical_utterances": 19,
+        "shared_involved_human_speakers": 0
+      },
+      {
+        "stream_a": "FAKE|TTS|FastSpeech2",
+        "stream_b": "FAKE|TTS|StyleTTS2",
+        "is_cross_label": false,
+        "shared_true_canonical_utterances": 19,
+        "shared_involved_human_speakers": 0
+      },
+      {
+        "stream_a": "FAKE|TTS|GlowTTS",
+        "stream_b": "FAKE|TTS|StyleTTS2",
+        "is_cross_label": false,
+        "shared_true_canonical_utterances": 19,
+        "shared_involved_human_speakers": 0
+      },
+      {
+        "stream_a": "FAKE|NV|MelGAN",
+        "stream_b": "FAKE|NV|ParallelWaveGAN",
+        "is_cross_label": false,
+        "shared_true_canonical_utterances": 17,
+        "shared_involved_human_speakers": 154
+      },
+      {
+        "stream_a": "FAKE|NV|BigVGAN",
+        "stream_b": "FAKE|NV|MelGAN",
+        "is_cross_label": false,
+        "shared_true_canonical_utterances": 17,
+        "shared_involved_human_speakers": 150
+      },
+      {
+        "stream_a": "FAKE|NV|StyleMelGAN",
+        "stream_b": "FAKE|VC|StarGAN",
+        "is_cross_label": false,
+        "shared_true_canonical_utterances": 17,
+        "shared_involved_human_speakers": 85
+      },
+      {
+        "stream_a": "FAKE|NV|FullBandMelGAN",
+        "stream_b": "FAKE|NV|ParallelWaveGAN",
+        "is_cross_label": false,
+        "shared_true_canonical_utterances": 17,
+        "shared_involved_human_speakers": 81
+      },
+      {
+        "stream_a": "FAKE|NV|BigVGAN",
+        "stream_b": "FAKE|NV|WaveGlow",
+        "is_cross_label": false,
+        "shared_true_canonical_utterances": 17,
+        "shared_involved_human_speakers": 69
+      }
+    ]
+  },
+  "split_readiness_connected_components": {
+    "graph_a_acoustic_human_speakers_and_utterances": {
+      "total_components": 20932,
+      "multi_member_components": 608,
+      "singletons": 20324,
+      "largest_component_size": 18353,
+      "cross_label_components": 9,
+      "top_5_component_sizes": [
+        18353,
+        30,
+        15,
+        8,
+        7
+      ]
+    },
+    "graph_b_including_tts_text_origin_speakers": {
+      "total_components": 14077,
+      "multi_member_components": 11,
+      "singletons": 14066,
+      "largest_component_size": 25825,
+      "cross_label_components": 11,
+      "top_5_component_sizes": [
+        25825,
+        38,
+        21,
+        19,
+        7
+      ]
+    },
+    "tts_text_speaker_links_added_in_graph_b": 9770
+  },
+  "uncertainty_flags_summary": {
+    "commonvoice_real_unavailable_speaker_id": 14000,
+    "seedvc_unavailable_source_speaker_id": 666,
+    "seedvc_unlinked_commonvoice_utterances": 496,
+    "step2_exact_dup_nv_conflict_rows": 16,
+    "provenance_anomaly_rows": [
+      {
+        "csv_rel_path": "BD/OpenVoice_VC/VCTK/p240_003/tmp_cn.wav",
+        "generator_type": "VC",
+        "generator": "OpenVoiceTTS",
+        "speaker_id": "VC0240",
+        "provenance_anomaly_flag": "vc_nonstandard_source_stem:tmp_cn"
+      },
+      {
+        "csv_rel_path": "BD/Tortoise/Voice_emma_LibriTTS_1/1.wav",
+        "generator_type": "TTS",
+        "generator": "Tortoise",
+        "speaker_id": "TTS035",
+        "provenance_anomaly_flag": "tts_nonstandard_stem:1"
+      }
+    ]
+  },
+  "outputs": {
+    "stage3_overlap_manifest_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_stage3_overlap_manifest.csv",
+    "stage3_speaker_overlap_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_stage3_speaker_overlap.csv",
+    "stage3_utterance_overlap_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_stage3_utterance_overlap.csv",
+    "stage3_cross_generator_overlap_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_stage3_cross_generator_overlap.csv",
+    "stage3_uncertainty_flags_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_stage3_uncertainty_flags.csv"
+  }
+}
