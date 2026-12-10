@@ -1,0 +1,728 @@
+{
+  "step": "Step 2 - Exact Duplicates",
+  "step1_input_rows": 40000,
+  "step2_retained_rows": 39936,
+  "excluded_exact_duplicate_rows": 64,
+  "wav_sha256_duplicate_groups": 49,
+  "pcm_sha256_duplicate_groups": 49,
+  "clean_deduplicated_groups": 41,
+  "conflict_groups_flagged_for_manual_review": 8,
+  "retained_by_label": {
+    "real": 20000,
+    "fake": 19936
+  },
+  "excluded_by_label": {
+    "fake": 64
+  },
+  "excluded_by_corpus": {
+    "BD": 64
+  },
+  "excluded_by_generator": {
+    "TTS|FastSpeech2": 16,
+    "VC|FishSpeech": 48
+  },
+  "conflict_groups": [
+    {
+      "exact_dup_group_id": "EDG_0042",
+      "pcm_sha256": "2c06dfd601242f5ade918979f2747f4225de2bc6c67f3582308779d4d7fbf553",
+      "wav_sha256_unique": 1,
+      "member_count": 2,
+      "labels": [
+        "fake"
+      ],
+      "provenances": [
+        "BD|FullBandMelGAN|NV",
+        "BD|MelGAN|NV"
+      ],
+      "members": [
+        "BD/Fullband_MelGAN/LibriTTS/train-clean-100/4680/16041/4680_16041_000028_000001.wav",
+        "BD/MelGAN/LibriTTS/train-clean-100/4680/16041/4680_16041_000028_000001.wav"
+      ],
+      "action": "flagged_for_manual_review_none_removed"
+    },
+    {
+      "exact_dup_group_id": "EDG_0043",
+      "pcm_sha256": "b8244cea33c1693784817132ac8dbb61bb12bd6caa62fe2050f81f5420d0afe1",
+      "wav_sha256_unique": 1,
+      "member_count": 2,
+      "labels": [
+        "fake"
+      ],
+      "provenances": [
+        "BD|FullBandMelGAN|NV",
+        "BD|MelGAN|NV"
+      ],
+      "members": [
+        "BD/Fullband_MelGAN/LibriTTS/train-clean-100/5678/43302/5678_43302_000070_000001.wav",
+        "BD/MelGAN/LibriTTS/train-clean-100/5678/43302/5678_43302_000070_000001.wav"
+      ],
+      "action": "flagged_for_manual_review_none_removed"
+    },
+    {
+      "exact_dup_group_id": "EDG_0044",
+      "pcm_sha256": "4a83195cc516f13288a38180846924adab673192db12f47784724d34a9322f74",
+      "wav_sha256_unique": 1,
+      "member_count": 2,
+      "labels": [
+        "fake"
+      ],
+      "provenances": [
+        "BD|FullBandMelGAN|NV",
+        "BD|MelGAN|NV"
+      ],
+      "members": [
+        "BD/Fullband_MelGAN/VCTK/p261/p261_170.wav",
+        "BD/MelGAN/VCTK/p261/p261_170.wav"
+      ],
+      "action": "flagged_for_manual_review_none_removed"
+    },
+    {
+      "exact_dup_group_id": "EDG_0045",
+      "pcm_sha256": "101c17ae6af9eb875039b35454a7b6de7d77c9b97b2910bafb35760f5a1bb03f",
+      "wav_sha256_unique": 1,
+      "member_count": 2,
+      "labels": [
+        "fake"
+      ],
+      "provenances": [
+        "BD|FullBandMelGAN|NV",
+        "BD|ParallelWaveGAN|NV"
+      ],
+      "members": [
+        "BD/Fullband_MelGAN/VCTK/p269/p269_091.wav",
+        "BD/Parallel_WaveGAN/VCTK/p269/p269_091.wav"
+      ],
+      "action": "flagged_for_manual_review_none_removed"
+    },
+    {
+      "exact_dup_group_id": "EDG_0046",
+      "pcm_sha256": "fe382b2754d724315afa8014e54f8d700c930fc644f583f330c1ca7418d61c23",
+      "wav_sha256_unique": 1,
+      "member_count": 2,
+      "labels": [
+        "fake"
+      ],
+      "provenances": [
+        "BD|FullBandMelGAN|NV",
+        "BD|ParallelWaveGAN|NV"
+      ],
+      "members": [
+        "BD/Fullband_MelGAN/VCTK/p276/p276_190.wav",
+        "BD/Parallel_WaveGAN/VCTK/p276/p276_190.wav"
+      ],
+      "action": "flagged_for_manual_review_none_removed"
+    },
+    {
+      "exact_dup_group_id": "EDG_0047",
+      "pcm_sha256": "91894d3ca3b1647c5f2c9a5aca28a0f99da0c9bcc575ece4c40ce9ccc18cede6",
+      "wav_sha256_unique": 1,
+      "member_count": 2,
+      "labels": [
+        "fake"
+      ],
+      "provenances": [
+        "BD|HifiGAN|NV",
+        "BD|MelGAN|NV"
+      ],
+      "members": [
+        "BD/HiFiGAN/VCTK/p271/p271_380.wav",
+        "BD/MelGAN/VCTK/p271/p271_380.wav"
+      ],
+      "action": "flagged_for_manual_review_none_removed"
+    },
+    {
+      "exact_dup_group_id": "EDG_0048",
+      "pcm_sha256": "01c21d90d534a9035fe591f5ddb6d8b0813dccf598bf56f3d372d523460ccf87",
+      "wav_sha256_unique": 1,
+      "member_count": 2,
+      "labels": [
+        "fake"
+      ],
+      "provenances": [
+        "BD|MelGAN|NV",
+        "BD|ParallelWaveGAN|NV"
+      ],
+      "members": [
+        "BD/MelGAN/VCTK/p229/p229_274.wav",
+        "BD/Parallel_WaveGAN/VCTK/p229/p229_274.wav"
+      ],
+      "action": "flagged_for_manual_review_none_removed"
+    },
+    {
+      "exact_dup_group_id": "EDG_0049",
+      "pcm_sha256": "d7fbbe7968db28dddbb6cf4160a75f8689a3551186faa1038ed6c7338e416775",
+      "wav_sha256_unique": 1,
+      "member_count": 2,
+      "labels": [
+        "fake"
+      ],
+      "provenances": [
+        "BD|MelGAN|NV",
+        "BD|ParallelWaveGAN|NV"
+      ],
+      "members": [
+        "BD/MelGAN/VCTK/p259/p259_237.wav",
+        "BD/Parallel_WaveGAN/VCTK/p259/p259_237.wav"
+      ],
+      "action": "flagged_for_manual_review_none_removed"
+    }
+  ],
+  "clean_groups": [
+    {
+      "exact_dup_group_id": "EDG_0001",
+      "pcm_sha256": "3f11ec46e58b1d4b0b2f9b2615a1e4e30558219e9872e2a3d6fcc13cd8a9307f",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FastSpeech2",
+      "generator_type": "TTS",
+      "member_count": 2,
+      "kept_id": "BD/FastSpeech2/VCTK/p228_289.wav",
+      "excluded_ids": [
+        "BD/FastSpeech2/VCTK/p240_306.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0002",
+      "pcm_sha256": "23d839f72ce3c55742fbdad302a316d819531477b6e8a1a3a5445fc375591c1d",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FastSpeech2",
+      "generator_type": "TTS",
+      "member_count": 2,
+      "kept_id": "BD/FastSpeech2/VCTK/p237_176.wav",
+      "excluded_ids": [
+        "BD/FastSpeech2/VCTK/p252_334.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0003",
+      "pcm_sha256": "012b17852e1d8272afce4c02d25b331ee2190479a144f4582b2f0c926f4b4f1c",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FastSpeech2",
+      "generator_type": "TTS",
+      "member_count": 3,
+      "kept_id": "BD/FastSpeech2/VCTK/p240_017.wav",
+      "excluded_ids": [
+        "BD/FastSpeech2/VCTK/p279_017.wav",
+        "BD/FastSpeech2/VCTK/p374_017.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0004",
+      "pcm_sha256": "647e36805d0292acead4118b127f384811b86198f446a308dfa52f4ddb92a102",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FastSpeech2",
+      "generator_type": "TTS",
+      "member_count": 2,
+      "kept_id": "BD/FastSpeech2/VCTK/p243_023.wav",
+      "excluded_ids": [
+        "BD/FastSpeech2/VCTK/p301_023.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0005",
+      "pcm_sha256": "caf24bdcd0499545ed9d30bbbe0db326de32038d52a224bac940ec4833183531",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FastSpeech2",
+      "generator_type": "TTS",
+      "member_count": 2,
+      "kept_id": "BD/FastSpeech2/VCTK/p248_190.wav",
+      "excluded_ids": [
+        "BD/FastSpeech2/VCTK/p343_315.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0006",
+      "pcm_sha256": "0b9470acf9813c39b85bd7724b384f60019fcbde367dca2612806a4cbdcf0199",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FastSpeech2",
+      "generator_type": "TTS",
+      "member_count": 2,
+      "kept_id": "BD/FastSpeech2/VCTK/p259_254.wav",
+      "excluded_ids": [
+        "BD/FastSpeech2/VCTK/p263_243.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0007",
+      "pcm_sha256": "3b9b972d155693e1016d01d23ce2b3825b42272dbf78abadf9f94ce47ea35dec",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FastSpeech2",
+      "generator_type": "TTS",
+      "member_count": 2,
+      "kept_id": "BD/FastSpeech2/VCTK/p269_140.wav",
+      "excluded_ids": [
+        "BD/FastSpeech2/VCTK/p271_132.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0008",
+      "pcm_sha256": "81d1a9eae5951714e1336fc3227014849b6a2bc65141cc160fc2b412c40c1053",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FastSpeech2",
+      "generator_type": "TTS",
+      "member_count": 3,
+      "kept_id": "BD/FastSpeech2/VCTK/p283_022.wav",
+      "excluded_ids": [
+        "BD/FastSpeech2/VCTK/p329_022.wav",
+        "BD/FastSpeech2/VCTK/p364_022.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0009",
+      "pcm_sha256": "da106993966747d0b93cf6526c0295dd6457182dc619ea3ed637a5ecc67073ba",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FastSpeech2",
+      "generator_type": "TTS",
+      "member_count": 2,
+      "kept_id": "BD/FastSpeech2/VCTK/p302_139.wav",
+      "excluded_ids": [
+        "BD/FastSpeech2/VCTK/p308_139.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0010",
+      "pcm_sha256": "9c5c7f0f2e509c10da4022c7c6f357383812166326786243d515b449f817f543",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FastSpeech2",
+      "generator_type": "TTS",
+      "member_count": 3,
+      "kept_id": "BD/FastSpeech2/VCTK/p306_014.wav",
+      "excluded_ids": [
+        "BD/FastSpeech2/VCTK/p336_014.wav",
+        "BD/FastSpeech2/VCTK/p341_014.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0011",
+      "pcm_sha256": "2c7079841587475574a014317091125011ff186eebeebf0626500aa62d71f2ce",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FastSpeech2",
+      "generator_type": "TTS",
+      "member_count": 2,
+      "kept_id": "BD/FastSpeech2/VCTK/p326_012.wav",
+      "excluded_ids": [
+        "BD/FastSpeech2/VCTK/p361_012.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0012",
+      "pcm_sha256": "52620b25921f75aee52cf7ad009a8ba68bcaef180b3177ca9b459def088009d9",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FastSpeech2",
+      "generator_type": "TTS",
+      "member_count": 2,
+      "kept_id": "BD/FastSpeech2/VCTK/p351_019.wav",
+      "excluded_ids": [
+        "BD/FastSpeech2/VCTK/p374_019.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0013",
+      "pcm_sha256": "d79b27d2008eb47d8af9e2c1420d638ee26795af7298c60bbe1d870637d9d12e",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FastSpeech2",
+      "generator_type": "TTS",
+      "member_count": 2,
+      "kept_id": "BD/FastSpeech2/VCTK/p374_163.wav",
+      "excluded_ids": [
+        "BD/FastSpeech2/VCTK/p318_145.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0014",
+      "pcm_sha256": "be5e91b715cb2cc87e4d494d519910358348ea456c5218e36c84a60345747e49",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/1034_121119_000002_000001/librittsR@1040@1040_133433_000060_000000.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/LibriTTS/1235_135883_000004_000003/librittsR@125@125_121124_000028_000003.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0015",
+      "pcm_sha256": "044813ebc6b097cde3b1acf524fd350aa1b5ed785561f61e474f31cf096e399c",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/103_1241_000004_000002/librittsR@1553@1553_140047_000026_000000.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/LibriTTS/103_1241_000004_000002/librittsR@3879@3879_174923_000014_000000.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0016",
+      "pcm_sha256": "deb7dd5823f0f7b23513e6129e4ba22b191dfe4e4bfe93e506d5a92b82b7c7ce",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/103_1241_000004_000002/librittsR@2289@2289_152254_000032_000000.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/VCTK/p239_003/p236_422.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0017",
+      "pcm_sha256": "6be4697ff9233dfe4a6fc24535ccb9394a4a1d15c2bb038bc2da9b1b27043d5c",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/103_1241_000004_000002/librittsR@2952@2952_410_000014_000001.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/VCTK/p240_003/p234_271.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0018",
+      "pcm_sha256": "3b45d4c3690a5dc1ccf868dfac538a949834b587dc7dc18dde21c0d95d066feb",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/103_1241_000004_000002/librittsR@32@32_4137_000026_000002.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/LibriTTS/103_1241_000004_000002/librittsR@83@83_9960_000046_000003.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0019",
+      "pcm_sha256": "902f65b8fc0ab48c5502b0bfc947e9a8a6ffc75fd243d466d89ad9d447a4e0b8",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/103_1241_000004_000002/librittsR@4088@4088_158077_000085_000001.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/LibriTTS/103_1241_000004_000002/librittsR@405@405_130895_000069_000001.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0020",
+      "pcm_sha256": "5d52775086f6db6b192b010a5e0f173041f1d22acee7d3c16edb3c121d9ffee8",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/103_1241_000004_000002/librittsR@5678@5678_43302_000044_000000.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/VCTK/p239_003/p287_186.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0021",
+      "pcm_sha256": "87dbc58efc527dbc6922ec6ed7acbc3847dac3291232cd84c4201e1e338a193f",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/103_1241_000004_000002/librittsR@7178@7178_34645_000009_000001.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/VCTK/p239_003/p266_092.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0022",
+      "pcm_sha256": "2528815892a78d866ab1275a14212969ea23ec0aad27bef242c6cb36521ecdbd",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 22,
+      "kept_id": "BD/Fish_VC/LibriTTS/1069_133699_000002_000002/librittsR@3486@3486_166424_000084_000000.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/LibriTTS/1069_133699_000002_000002/librittsR@4160@4160_11549_000018_000002.wav",
+        "BD/Fish_VC/LibriTTS/1069_133699_000002_000002/librittsR@5322@5322_7678_000006_000004.wav",
+        "BD/Fish_VC/LibriTTS/1069_133699_000002_000002/librittsR@696@696_93314_000024_000001.wav",
+        "BD/Fish_VC/LibriTTS/1069_133699_000002_000002/librittsR@7113@7113_86041_000018_000000.wav",
+        "BD/Fish_VC/LibriTTS/1069_133699_000002_000002/librittsR@8419@8419_293469_000009_000002.wav",
+        "BD/Fish_VC/LibriTTS/1098_133695_000003_000003/librittsR@1743@1743_142913_000012_000000.wav",
+        "BD/Fish_VC/LibriTTS/1098_133695_000003_000003/librittsR@2836@2836_5354_000034_000000.wav",
+        "BD/Fish_VC/LibriTTS/1116_132847_000004_000001/librittsR@7302@7302_86814_000034_000005.wav",
+        "BD/Fish_VC/LibriTTS/1502_122615_000001_000000/librittsR@8747@8747_293952_000122_000000.wav",
+        "BD/Fish_VC/VCTK/p238_003/p314_386.wav",
+        "BD/Fish_VC/VCTK/p241_003/p240_095.wav",
+        "BD/Fish_VC/VCTK/p241_003/p259_096.wav",
+        "BD/Fish_VC/VCTK/p241_003/p314_364.wav",
+        "BD/Fish_VC/VCTK/p241_003/p343_185.wav",
+        "BD/Fish_VC/VCTK/p244_003/p258_393.wav",
+        "BD/Fish_VC/VCTK/p245_003/p243_222.wav",
+        "BD/Fish_VC/LibriTTS/1069_133699_000002_000002/librittsR@460@460_172359_000066_000000.wav",
+        "BD/Fish_VC/LibriTTS/1116_132847_000004_000001/librittsR@8425@8425_287387_000004_000000.wav",
+        "BD/Fish_VC/VCTK/p241_003/p231_374.wav",
+        "BD/Fish_VC/VCTK/p241_003/p311_249.wav",
+        "BD/Fish_VC/VCTK/p241_003/p316_297.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0023",
+      "pcm_sha256": "d25e59e3efe27924c75733c2a5f845b9435b0554d80fe90f14b810e6032f5cf7",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/1183_124566_000011_000001/librittsR@1355@1355_39947_000004_000010.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/VCTK/p229_003/p247_009.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0024",
+      "pcm_sha256": "523278a22b6aba0334a873c948bacc0a241d6cd808c8cb695671620238b36896",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/1183_124566_000011_000001/librittsR@3436@3436_172171_000006_000009.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/VCTK/p229_003/p310_375.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0025",
+      "pcm_sha256": "b4e2816602dbd562a14b962b8f89a901ab404e0cfeacf2a5a0c11b017911ee7b",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/1183_124566_000011_000001/librittsR@4195@4195_186238_000046_000000.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/VCTK/p236_003/p340_423.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0026",
+      "pcm_sha256": "b160e95aea98938f876f53e3df7e788b688589d2fde94000a22b6558b5809f49",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/1183_124566_000011_000001/librittsR@5022@5022_29411_000015_000000.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/LibriTTS/1235_135883_000004_000003/librittsR@8468@8468_294887_000007_000000.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0027",
+      "pcm_sha256": "73ab7ef48bbd3833f93926abc1abdf6084b1c89cbc7f54ae6d18768e8f039a3c",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/1183_124566_000011_000001/librittsR@911@911_128684_000024_000005.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/LibriTTS/1334_135589_000001_000001/librittsR@6272@6272_70171_000008_000000.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0028",
+      "pcm_sha256": "199f5b91398e2f31585da69d494d24835b9f0e21f00b44db67df86837cabe4a2",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/1235_135883_000004_000003/librittsR@1334@1334_135589_000079_000001.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/LibriTTS/1355_39947_000000_000003/librittsR@6181@6181_216552_000072_000000.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0029",
+      "pcm_sha256": "4bf86912467e4c6647ee3be5874637498bfe352df688c10551232c05b61fc4b8",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/1235_135883_000004_000003/librittsR@3664@3664_178355_000011_000002.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/VCTK/p236_003/p230_347.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0030",
+      "pcm_sha256": "845c6ee3925ca6449e05554eef50a44809e7f811a96a1b9336359d2c439b0302",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/1235_135883_000004_000003/librittsR@4195@4195_186238_000001_000000.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/VCTK/p236_003/p341_259.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0031",
+      "pcm_sha256": "3a4de70df886cc7ded57edb8b1c4bdbdb8298e9d74accce61d0d1c412eb7a696",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/1334_135589_000001_000001/librittsR@150@150_126112_000038_000000.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/VCTK/p236_003/p241_182.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0032",
+      "pcm_sha256": "f85246592ee23793856a7262118c23d66d7679fc16287138b1f74b7ed02f1084",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/LibriTTS/1355_39947_000000_000003/librittsR@5678@5678_43301_000006_000001.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/VCTK/p240_003/p268_182.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0033",
+      "pcm_sha256": "9fcafaf9bf38ece526b81fe3f1078ef609b839e3b29a0fa132c2c99631264fd9",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/VCTK/p229_003/p259_057.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/VCTK/p240_003/p248_186.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0034",
+      "pcm_sha256": "78edea36ad7fb273b020674f6063931ba9c9eb526c81d93ef28aa3b8b1e36a79",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/VCTK/p229_003/p280_259.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/VCTK/p236_003/p238_002.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0035",
+      "pcm_sha256": "6ec617dbdf7dc2c47a020f36676d39484fdb7ed35dcf855d5ee3c2add1113b20",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/VCTK/p229_003/p283_198.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/VCTK/p236_003/p267_092.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0036",
+      "pcm_sha256": "4ddbf9d40c6e7aecfe2ef9757287c6a1d1257da682ff2a6204c26f694aebebd7",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/VCTK/p229_003/p335_035.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/LibriTTS/1334_135589_000001_000001/librittsR@200@200_126784_000073_000001.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0037",
+      "pcm_sha256": "8f05988247b7a9b3fdcb017f18feb3fd213f747d4940164ddcfff63aee071e3b",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/VCTK/p229_003/p362_339.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/VCTK/p236_003/p329_146.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0038",
+      "pcm_sha256": "3cd3741c43acb67e45e3e7dc80f4a582118c0c5302fdc5a105c2f191430177bb",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/VCTK/p229_003/p363_363.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/VCTK/p236_003/p306_308.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0039",
+      "pcm_sha256": "a54b1094ef8c2b93050317ee598f855babaaea508043d947b235078093b90fc7",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/VCTK/p232_003/p292_419.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/VCTK/p229_003/p230_114.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0040",
+      "pcm_sha256": "660ee907a0a5914f66d25e6688bcbc716027bababf3fbd068ef4d03a18567c32",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/VCTK/p239_003/p267_044.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/LibriTTS/103_1241_000004_000002/librittsR@4297@4297_13006_000030_000002.wav"
+      ]
+    },
+    {
+      "exact_dup_group_id": "EDG_0041",
+      "pcm_sha256": "fde0fb51d2e88606d6033bc9fd844f474823cf122cefdab60d18eac278fbeff1",
+      "label": "fake",
+      "corpus": "BD",
+      "generator": "FishSpeech",
+      "generator_type": "VC",
+      "member_count": 2,
+      "kept_id": "BD/Fish_VC/VCTK/p240_003/p231_138.wav",
+      "excluded_ids": [
+        "BD/Fish_VC/LibriTTS/1183_124566_000011_000001/librittsR@412@412_126975_000066_000001.wav"
+      ]
+    }
+  ]
+}

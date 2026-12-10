@@ -73,3 +73,33 @@ def test_speechfake_step1_qc_invariants() -> None:
     assert rep["dropped_counts"]["total"] == 1116
     assert rep["refill_counts"]["total_refilled"] == 1116
     assert rep["after_counts"]["total"] == 40000
+
+
+def test_speechfake_step2_dedup_invariants() -> None:
+    s1 = pd.read_csv(PROJECT_ROOT / "manifests" / "speechfake_step1_manifest.csv", keep_default_na=False)
+    s2_path = PROJECT_ROOT / "manifests" / "speechfake_step2_manifest.csv"
+    ex_path = PROJECT_ROOT / "manifests" / "speechfake_step2_excluded_duplicates.csv"
+    nd_path = PROJECT_ROOT / "manifests" / "speechfake_step2_near_duplicates.csv"
+    ex_rep_path = PROJECT_ROOT / "manifests" / "speechfake_step2_exact_duplicates_report.json"
+    nd_rep_path = PROJECT_ROOT / "manifests" / "speechfake_step2_near_duplicates_report.json"
+    for p in (s2_path, ex_path, nd_path, ex_rep_path, nd_rep_path):
+        assert p.exists(), f"Missing {p}"
+
+    s2 = pd.read_csv(s2_path, keep_default_na=False)
+    ex = pd.read_csv(ex_path, keep_default_na=False)
+    assert len(s1) == 40000
+    assert len(s2) + len(ex) == len(s1)
+    assert len(set(s2["csv_rel_path"]) & set(ex["csv_rel_path"])) == 0
+    assert (s2["split"] == "").all()
+
+    pcm_counts = s2["pcm_sha256"].value_counts()
+    rem_dups = pcm_counts[pcm_counts > 1].index
+    assert len(rem_dups) == 8
+    assert s2[s2["pcm_sha256"].isin(rem_dups)]["exact_dup_conflict_flag"].all()
+
+    ex_rep = json.loads(ex_rep_path.read_text(encoding="utf-8"))
+    assert ex_rep["conflict_groups_flagged_for_manual_review"] == 8
+    assert ex_rep["excluded_exact_duplicate_rows"] == 64
+
+    nd_rep = json.loads(nd_rep_path.read_text(encoding="utf-8"))
+    assert nd_rep["cross_label_real_fake_groups_preserved"] == 1539
