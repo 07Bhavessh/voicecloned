@@ -1,0 +1,32 @@
+{
+  "step": "Step 2 Corrective Refill -> v2 Manifest",
+  "deficits_by_source_csv": {
+    "BD/VC_FishSpeech.csv": 48,
+    "BD/TTS_FastSpeech2.csv": 16
+  },
+  "added_by_source_csv": {
+    "BD/TTS_FastSpeech2.csv": 16,
+    "BD/VC_FishSpeech.csv": 48
+  },
+  "candidates_rejected_by_step1_qc": 9,
+  "candidates_rejected_by_duplicate_hash": 6,
+  "v2_total_rows": 40000,
+  "v2_by_label": {
+    "fake": 20000,
+    "real": 20000
+  },
+  "v2_unique_csv_rel_path": 40000,
+  "v2_unique_wav_sha256": 39992,
+  "v2_unique_pcm_sha256": 39992,
+  "v2_remaining_dup_groups": 8,
+  "v2_all_remaining_dups_are_flagged_conflicts": true,
+  "stream_quota_mismatches_vs_original": {},
+  "v2_multi_member_near_dup_groups": 3316,
+  "v2_new_shared_utterance_links_from_refill": 20,
+  "outputs": {
+    "v2_manifest_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step2_v2_manifest.csv",
+    "v2_near_duplicates_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step2_v2_near_duplicates.csv",
+    "refill_raw_dir": "C:\\VoiceCloningData\\raw\\speechfake_40k_step2_refill",
+    "refill_proc_dir": "C:\\VoiceCloningData\\processed\\speechfake_step2_refill"
+  }
+}
