@@ -18,16 +18,57 @@ audio:
   sample_rate: 16000       # Hz (16 kHz)
   channels: 1              # mono
   sample_width_bits: 16    # 16-bit PCM WAV
-  segment_seconds: 4.0     # target clip duration in seconds
-  min_clip_seconds: 1.0    # drop segments shorter than this
+  segment_seconds: null    # Final clip length to be decided in Stage 4
+  min_clip_seconds: 1.0    # Provisional minimum segment duration before Stage 4 policy
 
 targets:
-  # Small sample count per dataset for local testing on laptop
-  sample_clips_per_dataset: 1000
+  total_clips: 200000
+  phase_a_clips: 160000
+  phase_b_clips: 40000
+  sample_clips_per_dataset: 500
 
-  # Approved Phase A full-run clip targets (finalized after Stage 2 inspection)
+  guardrails:
+    target_real_ratio: 0.50
+    max_dataset_share: 0.45          # No single dataset > 45% of 200,000
+    max_generator_fake_share: 0.08   # No single generator > 5-8% of all fake clips
+
   datasets:
+    asvspoof5:
+      phase: "A"
+      enabled: true
+      target_clips: 80000
+      real_target_clips: 40000
+      fake_target_clips: 40000
+      source: "Zenodo (ASVspoof 5, selective archives)"
+      license: "ODC-By (to confirm in Stage 6)"
     speechfake:
-      target_clips: 100000
-      real_target_clips: 50000
-      fake_target_clips: 50000
+      phase: "A"
+      enabled: true
+      target_clips: 40000
+      real_target_clips: 20000   # Keep clean read speech (LibriTTS/VCTK) smaller than CommonVoice
+      fake_target_clips: 20000   # Stratified across open-source generators
+      source: "ModelScope inclusionAI/SPEECHFAKE (English subset)"
+      license: "CC BY 4.0"
+    for:
+      phase: "A"
+      enabled: true
+      target_clips: 40000
+      real_target_clips: 20000
+      fake_target_clips: 20000
+      source: "Kaggle & York University Fake-or-Real (FoR)"
+      license: "GPLv3 (to confirm in Stage 5)"
+    deepspeak_v2:
+      phase: "B"
+      enabled: false             # Do NOT touch until Phase B is explicitly approved
+      target_clips: 40000
+      source: "Hugging Face faridlab/deepspeak_v2 (gated, access pending)"
+      license: "Academic / custom (to confirm in Phase B)"
+
+evaluation_reserved:
+  # Never included in training or threshold calibration
+  test_only_sources:
+    - "Deepfake-Eval-2024"
+    - "user_custom_heygen_kikvoice_uberduck"
+  genuine_mic_benchmark:
+    enabled: false
+    note: "Separate consented English laptop/webcam microphone evaluation set; do not collect or process until approved."
