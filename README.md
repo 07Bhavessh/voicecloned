@@ -7,6 +7,32 @@ This repository contains the reproducible dataset preparation, cleaning, dedupli
 
 ---
 
+## Datasets Used & Exact Provenance
+
+Because audio (`.wav`) and generated manifest `.csv` files are intentionally excluded from Git, any agent or collaborator can reproduce the exact dataset from the upstream sources below (`seed: 42`):
+
+### 1. Currently Processed & Frozen (Phase A — Dataset #1)
+- **SpeechFake (English subset)** — `40,000` selected clips (`20,000` REAL / `20,000` FAKE) → `53,450` `2.0 s` windows (`24,426` frozen train / `11,536` val balanced / `16,474` val unbalanced)
+  - **Upstream Source**: ModelScope `inclusionAI/SPEECHFAKE` (`https://modelscope.cn/datasets/inclusionAI/SPEECHFAKE`, files resolved under `https://modelscope.cn/datasets/inclusionAI/SPEECHFAKE/resolve/master`)
+  - **Licence**: `CC BY 4.0`
+  - **REAL Corpora (`20,000` source clips, `language == 'en'`)**:
+    - `CommonVoice` (`14,000` from `Real/CommonVoice.csv` / `Real/CommonVoice.zip` — speaker IDs unavailable)
+    - `LibriTTS` (`3,000` from `Real/LibriTTS.csv` / `Real/LibriTTS.zip` — `LTxxxx` human speakers)
+    - `VCTK` (`3,000` from `Real/VCTK.csv` / `Real/VCTK-Corpus.zip` — `VCxxxx` human speakers)
+  - **FAKE Generators (`20,000` source clips across `30` open-source `BD/*.csv` streams, `language == 'en'`)**:
+    - **Neural Vocoders (`NV`, `8` streams)**: `BigVGAN`, `FastDiff`, `FullBandMelGAN`, `HifiGAN`, `MelGAN`, `ParallelWaveGAN`, `StyleMelGAN`, `WaveGlow`
+    - **Text-to-Speech (`TTS`, `15` streams)**: `ChatTTS`, `CosyVoice`, `DiffGANTTS`, `FastSpeech2`, `FireRedTTS` *(held out 100% in `val`)*, `FishSpeech`, `GlowTTS`, `MeloTTS` *(from `BD/TTS_MeloTTS.csv` filtered by `language == 'en'`; `MD/TTS_MeloTTS_en.csv` excluded for mislabeled Chinese rows)*, `ParlerTTS`, `PortaSpeech`, `ProDiffTTS`, `StyleTTS2`, `Tacotron2`, `Tortoise`, `WaveNet`
+    - **Voice Conversion (`VC`, `7` streams)**: `CosyVoice` (`CosyVoice_VC`), `FishSpeech` (`Fish_VC`), `GPTSoVITS` (`GPTSoVITS_VC`), `OpenVoice`, `OpenVoiceTTS` (`OpenVoice_VC`), `SeedVC` *(CommonVoice sources converted into single LibriTTS target `LT0103`; kept 100% in `train`)*, `StarGAN`
+  - **Note on commercial APIs**: SpeechFake's 10 commercial API generators are NOT released in the public dataset; all 30 downloaded streams are open-source models.
+
+### 2. Planned / Configured Datasets (`configs/config.yaml` — Not Yet Downloaded or Processed)
+- **ASVspoof 5** (`80,000` target clips, Phase A): Zenodo selective archives (`ODC-By` licence, to confirm in Stage 6) — *not started*.
+- **Fake-or-Real (FoR)** (`40,000` target clips, Phase A): Kaggle (`mohammedabdeldayem/the-fake-or-real-dataset`) & York University (`bil.eecs.yorku.ca/datasets`, `GPLv3` licence to confirm in Stage 5) — *not started*.
+- **DeepSpeak v2** (`40,000` target clips, Phase B, `enabled: false`): Hugging Face gated dataset `faridlab/deepspeak_v2` — *not started until Phase B approval*.
+- **External Evaluation-Only Sets (Never in Training)**: `Deepfake-Eval-2024`, user-generated `HeyGen`/`KikVoice`/`Uberduck` clips, and separate consented genuine microphone benchmark (`genuine_mic_benchmark: enabled: false`).
+
+---
+
 ## Repository & Data Policy (For Auditing AI Agents)
 
 - **No audio files or large CSV manifests are committed to Git** (`.gitignore` excludes `data/`, `*.wav`, `manifests/*.csv`, `logs/*.log`, `.venv/`).
