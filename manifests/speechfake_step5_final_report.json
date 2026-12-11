@@ -1,0 +1,522 @@
+{
+  "stage": "Overall Stage 4 \u2014 SpeechFake Step 5: Final Grouping, Leakage Audit and Split Freeze",
+  "status": "complete_speechfake_phase_a_frozen_stop_here",
+  "seed": 42,
+  "runtime_seconds": 394.04,
+  "tier2_metadata_clarification": {
+    "policy": "Tier 1 acoustic summaries (25 features) remain the primary metadata-only baseline; all 6 Tier 2 source-pipeline fields are restricted to secondary diagnostics only.",
+    "tier1_rf_val_balanced_roc_auc": 0.79554,
+    "tier2_rf_val_balanced_roc_auc": 0.80356,
+    "tier2_gbm_val_balanced_roc_auc": 0.81191,
+    "fields": {
+      "original_duration": {
+        "meaning_and_source": "Duration (seconds) of original raw/Step-1 source WAV recording from speechfake_manifest / Step 3A.",
+        "how_extracted": "SoundFile header frame count / sample rate on full clip before 2.0s windowing.",
+        "reveals_corpus_identity": true,
+        "corpus_evidence": "VCTK mean=3.99s vs LibriTTS mean=7.54s vs CommonVoice mean=6.43s; paired with actual_trimmed_duration reveals trimmed source silence.",
+        "reveals_generator_identity": true,
+        "indirectly_reveals_real_fake_label": true,
+        "univariate_tr_bal_abs_auc": 0.55226,
+        "risk_of_target_or_source_leakage": "Pipeline/recording-length shortcut leakage across corpora and generators (LogReg coef -3.01893 paired with +2.87583).",
+        "classifier_placement": "secondary_diagnostics_only",
+        "all_53450_mean_by_label": {
+          "fake": 6.63184,
+          "real": 6.29079
+        }
+      },
+      "actual_trimmed_duration": {
+        "meaning_and_source": "Source clip duration (seconds) after symmetric -50 dBFS silence trimming + 50 ms edge padding in Step 3B.",
+        "how_extracted": "Length of trimmed active waveform in Step 3B / 16000 Hz.",
+        "reveals_corpus_identity": true,
+        "corpus_evidence": "Differs systematically from original_duration (~0.87s trimmed in CommonVoice vs ~0.25s in BD vs ~0.005s in VCTK).",
+        "reveals_generator_identity": true,
+        "indirectly_reveals_real_fake_label": true,
+        "univariate_tr_bal_abs_auc": 0.50442,
+        "risk_of_target_or_source_leakage": "Joint difference (original - trimmed) exposes corpus/codec silence structure.",
+        "classifier_placement": "secondary_diagnostics_only",
+        "all_53450_mean_by_label": {
+          "fake": 6.38167,
+          "real": 5.6337
+        }
+      },
+      "windows_from_source": {
+        "meaning_and_source": "Number of valid 2.0s windows (1 or 2) extracted from the parent source clip in Step 3B.",
+        "how_extracted": "Count of surviving non-overlapping 2.0s windows per source_clip_id (capped at 2).",
+        "reveals_corpus_identity": true,
+        "corpus_evidence": "CommonVoice mean=1.847 vs VCTK mean=1.446 vs BD mean=1.663.",
+        "reveals_generator_identity": true,
+        "indirectly_reveals_real_fake_label": false,
+        "univariate_tr_bal_abs_auc": 0.50008,
+        "risk_of_target_or_source_leakage": "Source-length proxy; leaks coarse duration stratum (~2-4s vs >=4s).",
+        "classifier_placement": "secondary_diagnostics_only",
+        "all_53450_mean_by_label": {
+          "fake": 1.66271,
+          "real": 1.79431
+        }
+      },
+      "window_index": {
+        "meaning_and_source": "Zero-based index (0 or 1) of this 2.0s window within its parent trimmed source clip.",
+        "how_extracted": "Sequential slice index w_i from Step 3B windowing.",
+        "reveals_corpus_identity": true,
+        "corpus_evidence": "Window index 1 occurs only in >=4s sources (VCTK mean=0.223 vs CommonVoice mean=0.424).",
+        "reveals_generator_identity": false,
+        "indirectly_reveals_real_fake_label": false,
+        "univariate_tr_bal_abs_auc": 0.50123,
+        "risk_of_target_or_source_leakage": "Pipeline/position metadata only; absent at inference on arbitrary 2.0s test clips.",
+        "classifier_placement": "secondary_diagnostics_only",
+        "all_53450_mean_by_label": {
+          "fake": 0.33136,
+          "real": 0.39715
+        }
+      },
+      "original_sample_rate": {
+        "meaning_and_source": "Sample rate (Hz) of the original SpeechFake source WAV in Step 1/2.",
+        "how_extracted": "sf.info(raw_wav).samplerate recorded in speechfake_manifest.csv.",
+        "reveals_corpus_identity": false,
+        "corpus_evidence": "Constant 16000 Hz across all 53,450 SpeechFake windows (nunique=1).",
+        "reveals_generator_identity": false,
+        "indirectly_reveals_real_fake_label": false,
+        "univariate_tr_bal_abs_auc": 0.5,
+        "risk_of_target_or_source_leakage": "None inside SpeechFake (zero variance), though cross-dataset sample rate differs elsewhere.",
+        "classifier_placement": "secondary_diagnostics_only",
+        "all_53450_mean_by_label": {
+          "fake": 16000.0,
+          "real": 16000.0
+        }
+      },
+      "is_refill_int": {
+        "meaning_and_source": "Binary indicator (0/1) showing whether the parent clip entered via Step 1 QC or Step 2 duplicate refill.",
+        "how_extracted": "Mapped from is_refill boolean in speechfake_step2_v2_manifest.csv.",
+        "reveals_corpus_identity": true,
+        "corpus_evidence": "VCTK=0.0%, CommonVoice=0.92%, LibriTTS=5.33%, BD=3.94%.",
+        "reveals_generator_identity": true,
+        "indirectly_reveals_real_fake_label": true,
+        "univariate_tr_bal_abs_auc": 0.51081,
+        "risk_of_target_or_source_leakage": "Direct dataset-preparation provenance leak (VC|FishSpeech=15.45%, TTS|FastSpeech2=12.26% due to higher QC/dup attrition).",
+        "classifier_placement": "secondary_diagnostics_only",
+        "all_53450_mean_by_label": {
+          "fake": 0.03943,
+          "real": 0.01402
+        }
+      }
+    }
+  },
+  "final_counts_summary": {
+    "source_clips_frozen": 40000,
+    "all_valid_windows_Step3B": 53450,
+    "excluded_entries_Step3B": 6349,
+    "final_train_balanced": {
+      "total": 24426,
+      "by_label": {
+        "fake": 12213,
+        "real": 12213
+      },
+      "by_corpus": {
+        "BD": 12213,
+        "CommonVoice": 9108,
+        "LibriTTS": 1889,
+        "VCTK": 1216
+      },
+      "by_generator_type": {
+        "none": 12213,
+        "TTS": 6548,
+        "VC": 3231,
+        "NV": 2434
+      },
+      "by_duration_bin": {
+        "4-6s": 7992,
+        "6-10s": 7946,
+        "2-3s": 3576,
+        "3-4s": 3388,
+        "10s+": 1524
+      },
+      "by_stream": {
+        "fake|NV|BigVGAN": 323,
+        "fake|NV|FastDiff": 266,
+        "fake|NV|FullBandMelGAN": 267,
+        "fake|NV|HifiGAN": 322,
+        "fake|NV|MelGAN": 288,
+        "fake|NV|ParallelWaveGAN": 334,
+        "fake|NV|StyleMelGAN": 390,
+        "fake|NV|WaveGlow": 244,
+        "fake|TTS|ChatTTS": 770,
+        "fake|TTS|CosyVoice": 433,
+        "fake|TTS|DiffGANTTS": 748,
+        "fake|TTS|FastSpeech2": 264,
+        "fake|TTS|FishSpeech": 445,
+        "fake|TTS|GlowTTS": 504,
+        "fake|TTS|MeloTTS": 455,
+        "fake|TTS|ParlerTTS": 374,
+        "fake|TTS|PortaSpeech": 264,
+        "fake|TTS|ProDiffTTS": 493,
+        "fake|TTS|StyleTTS2": 373,
+        "fake|TTS|Tacotron2": 435,
+        "fake|TTS|Tortoise": 599,
+        "fake|TTS|WaveNet": 391,
+        "fake|VC|CosyVoice": 481,
+        "fake|VC|FishSpeech": 366,
+        "fake|VC|GPTSoVITS": 285,
+        "fake|VC|OpenVoice": 309,
+        "fake|VC|OpenVoiceTTS": 327,
+        "fake|VC|SeedVC": 1099,
+        "fake|VC|StarGAN": 364,
+        "real|none|none": 12213
+      }
+    },
+    "final_val_balanced": {
+      "total": 11536,
+      "by_label": {
+        "fake": 5768,
+        "real": 5768
+      },
+      "by_corpus": {
+        "BD": 5768,
+        "CommonVoice": 3425,
+        "VCTK": 1365,
+        "LibriTTS": 978
+      },
+      "by_generator_type": {
+        "none": 5768,
+        "NV": 2512,
+        "TTS": 1631,
+        "VC": 1625
+      },
+      "by_duration_bin": {
+        "4-6s": 3528,
+        "6-10s": 3104,
+        "3-4s": 2292,
+        "2-3s": 1976,
+        "10s+": 636
+      },
+      "by_stream": {
+        "fake|NV|BigVGAN": 403,
+        "fake|NV|FastDiff": 228,
+        "fake|NV|FullBandMelGAN": 303,
+        "fake|NV|HifiGAN": 277,
+        "fake|NV|MelGAN": 346,
+        "fake|NV|ParallelWaveGAN": 317,
+        "fake|NV|StyleMelGAN": 349,
+        "fake|NV|WaveGlow": 289,
+        "fake|TTS|ChatTTS": 109,
+        "fake|TTS|CosyVoice": 50,
+        "fake|TTS|DiffGANTTS": 91,
+        "fake|TTS|FastSpeech2": 40,
+        "fake|TTS|FireRedTTS": 841,
+        "fake|TTS|FishSpeech": 76,
+        "fake|TTS|GlowTTS": 37,
+        "fake|TTS|MeloTTS": 42,
+        "fake|TTS|ParlerTTS": 36,
+        "fake|TTS|PortaSpeech": 39,
+        "fake|TTS|ProDiffTTS": 69,
+        "fake|TTS|StyleTTS2": 47,
+        "fake|TTS|Tacotron2": 46,
+        "fake|TTS|Tortoise": 45,
+        "fake|TTS|WaveNet": 63,
+        "fake|VC|CosyVoice": 338,
+        "fake|VC|FishSpeech": 297,
+        "fake|VC|GPTSoVITS": 189,
+        "fake|VC|OpenVoice": 244,
+        "fake|VC|OpenVoiceTTS": 207,
+        "fake|VC|StarGAN": 350,
+        "real|none|none": 5768
+      }
+    },
+    "final_val_unbalanced": {
+      "total": 16474,
+      "by_label": {
+        "real": 9574,
+        "fake": 6900
+      },
+      "by_corpus": {
+        "BD": 6900,
+        "CommonVoice": 6296,
+        "VCTK": 1883,
+        "LibriTTS": 1395
+      },
+      "by_generator_type": {
+        "none": 9574,
+        "NV": 2981,
+        "VC": 1982,
+        "TTS": 1937
+      },
+      "by_duration_bin": {
+        "4-6s": 5898,
+        "6-10s": 4394,
+        "2-3s": 2550,
+        "3-4s": 2438,
+        "10s+": 1194
+      },
+      "by_stream": {
+        "fake|NV|BigVGAN": 464,
+        "fake|NV|FastDiff": 279,
+        "fake|NV|FullBandMelGAN": 358,
+        "fake|NV|HifiGAN": 340,
+        "fake|NV|MelGAN": 401,
+        "fake|NV|ParallelWaveGAN": 370,
+        "fake|NV|StyleMelGAN": 420,
+        "fake|NV|WaveGlow": 349,
+        "fake|TTS|ChatTTS": 161,
+        "fake|TTS|CosyVoice": 62,
+        "fake|TTS|DiffGANTTS": 101,
+        "fake|TTS|FastSpeech2": 47,
+        "fake|TTS|FireRedTTS": 953,
+        "fake|TTS|FishSpeech": 92,
+        "fake|TTS|GlowTTS": 46,
+        "fake|TTS|MeloTTS": 55,
+        "fake|TTS|ParlerTTS": 48,
+        "fake|TTS|PortaSpeech": 44,
+        "fake|TTS|ProDiffTTS": 88,
+        "fake|TTS|StyleTTS2": 55,
+        "fake|TTS|Tacotron2": 57,
+        "fake|TTS|Tortoise": 49,
+        "fake|TTS|WaveNet": 79,
+        "fake|VC|CosyVoice": 386,
+        "fake|VC|FishSpeech": 389,
+        "fake|VC|GPTSoVITS": 235,
+        "fake|VC|OpenVoice": 286,
+        "fake|VC|OpenVoiceTTS": 282,
+        "fake|VC|StarGAN": 404,
+        "real|none|none": 9574
+      }
+    }
+  },
+  "source_duration_and_selection_bias_summary": {
+    "excluded_reasons": {
+      "post_trim_short_lt_2.0s": 6336,
+      "window_1_near_silent_lt_-50dBFS": 13
+    },
+    "excluded_by_label": {
+      "fake": 5350,
+      "real": 999
+    },
+    "lowest_survival_generators": [
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "PortaSpeech",
+        "step3a_clips": 667,
+        "step3b_surviving_clips": 259,
+        "survival_pct": 38.83,
+        "before_median_post_trim_s": 1.776,
+        "after_surviving_median_post_trim_s": 3.286,
+        "after_balanced_median_post_trim_s": 3.518
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "FastSpeech2",
+        "step3a_clips": 667,
+        "step3b_surviving_clips": 270,
+        "survival_pct": 40.48,
+        "before_median_post_trim_s": 1.44,
+        "after_surviving_median_post_trim_s": 3.088,
+        "after_balanced_median_post_trim_s": 3.646
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "StyleTTS2",
+        "step3a_clips": 667,
+        "step3b_surviving_clips": 381,
+        "survival_pct": 57.12,
+        "before_median_post_trim_s": 2.21,
+        "after_surviving_median_post_trim_s": 3.23,
+        "after_balanced_median_post_trim_s": 3.55
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "WaveNet",
+        "step3a_clips": 666,
+        "step3b_surviving_clips": 391,
+        "survival_pct": 58.71,
+        "before_median_post_trim_s": 2.24,
+        "after_surviving_median_post_trim_s": 3.62,
+        "after_balanced_median_post_trim_s": 4.04
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "ParlerTTS",
+        "step3a_clips": 667,
+        "step3b_surviving_clips": 395,
+        "survival_pct": 59.22,
+        "before_median_post_trim_s": 2.22,
+        "after_surviving_median_post_trim_s": 2.961,
+        "after_balanced_median_post_trim_s": 3.262
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "MeloTTS",
+        "step3a_clips": 667,
+        "step3b_surviving_clips": 412,
+        "survival_pct": 61.77,
+        "before_median_post_trim_s": 2.47,
+        "after_surviving_median_post_trim_s": 3.705,
+        "after_balanced_median_post_trim_s": 4.06
+      }
+    ],
+    "highest_survival_generators": [
+      {
+        "label": "fake",
+        "generator_type": "VC",
+        "generator": "CosyVoice",
+        "step3a_clips": 666,
+        "step3b_surviving_clips": 607,
+        "survival_pct": 91.14,
+        "before_median_post_trim_s": 3.88,
+        "after_surviving_median_post_trim_s": 4.16,
+        "after_balanced_median_post_trim_s": 4.26
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "DiffGANTTS",
+        "step3a_clips": 667,
+        "step3b_surviving_clips": 611,
+        "survival_pct": 91.6,
+        "before_median_post_trim_s": 3.889,
+        "after_surviving_median_post_trim_s": 5.77,
+        "after_balanced_median_post_trim_s": 6.49
+      },
+      {
+        "label": "real",
+        "generator_type": "none",
+        "generator": "none",
+        "step3a_clips": 20000,
+        "step3b_surviving_clips": 19012,
+        "survival_pct": 95.06,
+        "before_median_post_trim_s": 4.64,
+        "after_surviving_median_post_trim_s": 4.78,
+        "after_balanced_median_post_trim_s": 4.67
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "FireRedTTS",
+        "step3a_clips": 667,
+        "step3b_surviving_clips": 656,
+        "survival_pct": 98.35,
+        "before_median_post_trim_s": 3.81,
+        "after_surviving_median_post_trim_s": 3.83,
+        "after_balanced_median_post_trim_s": 3.9
+      },
+      {
+        "label": "fake",
+        "generator_type": "VC",
+        "generator": "SeedVC",
+        "step3a_clips": 666,
+        "step3b_surviving_clips": 655,
+        "survival_pct": 98.35,
+        "before_median_post_trim_s": 4.66,
+        "after_surviving_median_post_trim_s": 4.74,
+        "after_balanced_median_post_trim_s": 4.818
+      },
+      {
+        "label": "fake",
+        "generator_type": "TTS",
+        "generator": "ChatTTS",
+        "step3a_clips": 667,
+        "step3b_surviving_clips": 667,
+        "survival_pct": 100.0,
+        "before_median_post_trim_s": 8.93,
+        "after_surviving_median_post_trim_s": 8.93,
+        "after_balanced_median_post_trim_s": 6.82
+      }
+    ]
+  },
+  "stage3_shortcut_audit_summary": {
+    "primary_tier1_random_forest_val_balanced_roc_auc": 0.79554,
+    "fireredtts_val_roc_auc": 0.57114,
+    "fireredtts_val_recall": 0.13221,
+    "non_fireredtts_val_roc_auc": 0.84171,
+    "key_shortcut_drivers": [
+      {
+        "feature": "hf_steepness_db",
+        "abs_roc_auc": 0.70149,
+        "real_mean": 14.30778,
+        "fake_mean": 8.26405,
+        "commonvoice_mean": 15.33901,
+        "libritts_vctk_mean": 11.28281
+      },
+      {
+        "feature": "e_7_8k",
+        "abs_roc_auc": 0.6891,
+        "real_mean": 0.00266,
+        "fake_mean": 0.00938,
+        "commonvoice_mean": 0.0026,
+        "libritts_vctk_mean": 0.00287
+      },
+      {
+        "feature": "spectral_flatness",
+        "abs_roc_auc": 0.65664,
+        "real_mean": 0.02935,
+        "fake_mean": 0.04724,
+        "commonvoice_mean": 0.02639,
+        "libritts_vctk_mean": 0.03805
+      },
+      {
+        "feature": "dc_offset",
+        "abs_roc_auc": 0.63868,
+        "real_mean": 0.00014,
+        "fake_mean": 0.00024,
+        "commonvoice_mean": 7e-05,
+        "libritts_vctk_mean": 0.00034
+      },
+      {
+        "feature": "zcr",
+        "abs_roc_auc": 0.62359,
+        "real_mean": 0.13135,
+        "fake_mean": 0.15676,
+        "commonvoice_mean": 0.1368,
+        "libritts_vctk_mean": 0.11537
+      },
+      {
+        "feature": "spectral_centroid_hz",
+        "abs_roc_auc": 0.61069,
+        "real_mean": 733.48547,
+        "fake_mean": 873.01058,
+        "commonvoice_mean": 729.64477,
+        "libritts_vctk_mean": 744.75154
+      },
+      {
+        "feature": "e_6_7k",
+        "abs_roc_auc": 0.60991,
+        "real_mean": 0.00828,
+        "fake_mean": 0.0128,
+        "commonvoice_mean": 0.00865,
+        "libritts_vctk_mean": 0.0072
+      },
+      {
+        "feature": "exact_zero_frac",
+        "abs_roc_auc": 0.59855,
+        "real_mean": 0.01742,
+        "fake_mean": 0.00673,
+        "commonvoice_mean": 0.02134,
+        "libritts_vctk_mean": 0.00591
+      }
+    ],
+    "mitigation_audio_changes_applied": false
+  },
+  "leakage_audit_ref": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step5_leakage_audit.json",
+  "missing_provenance_ref": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step5_missing_provenance.json",
+  "reproducibility_config_ref": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\configs\\speechfake_reproducibility.json",
+  "disk_usage": {
+    "new_step5_csvs_bytes": 66904017,
+    "new_step5_csvs_mb": 63.8,
+    "existing_step3b_windows_gb": 3.188,
+    "audio_files_modified": 0
+  },
+  "outputs": {
+    "final_train_manifest_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step5_train_manifest.csv",
+    "final_val_balanced_manifest_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step5_val_balanced_manifest.csv",
+    "final_val_unbalanced_manifest_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step5_val_unbalanced_manifest.csv",
+    "source_to_window_map_csv": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step5_source_to_window_map.csv",
+    "final_report_json": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step5_final_report.json",
+    "leakage_audit_json": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step5_leakage_audit.json",
+    "missing_provenance_json": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\manifests\\speechfake_step5_missing_provenance.json",
+    "reproducibility_json": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\configs\\speechfake_reproducibility.json",
+    "log_path": "C:\\Users\\Bhavesh patil\\OneDrive\\Documents\\Voice cloniing\\logs\\speechfake_step5_final_freeze_20261211_090846.log"
+  }
+}

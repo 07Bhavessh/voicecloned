@@ -373,3 +373,66 @@ def test_speechfake_step4_shortcut_audit_invariants() -> None:
     assert rep["audit_guarantees"]["audio_modified"] is False
     assert rep["audit_guarantees"]["splits_modified"] is False
     assert rep["audit_guarantees"]["group_kfold_column"] == "split_group_id"
+
+    # Verify balanced val subset of unbalanced val and FireRedTTS RF val metrics from predictions
+    from sklearn.metrics import recall_score
+
+    assert set(va_b["window_id"]).issubset(set(va_p["window_id"]))
+    fr_real = va_p[(va_p["generator"] == "FireRedTTS") | (va_p["label"] == "real")]
+    y_fr = (fr_real["label"] == "fake").astype(int).to_numpy()
+    p_fr = fr_real["tier1_acoustic_summary__random_forest_prob"].to_numpy()
+    assert round(float(roc_auc_score(y_fr, p_fr)), 5) == 0.57114
+    assert round(float(recall_score(y_fr, (p_fr >= 0.5).astype(int))), 5) == 0.13221
+
+
+def test_speechfake_step5_final_freeze_and_leakage_invariants() -> None:
+    tr_p = PROJECT_ROOT / "manifests" / "speechfake_step5_train_manifest.csv"
+    vb_p = PROJECT_ROOT / "manifests" / "speechfake_step5_val_balanced_manifest.csv"
+    vu_p = PROJECT_ROOT / "manifests" / "speechfake_step5_val_unbalanced_manifest.csv"
+    mp_p = PROJECT_ROOT / "manifests" / "speechfake_step5_source_to_window_map.csv"
+    rep_p = PROJECT_ROOT / "manifests" / "speechfake_step5_final_report.json"
+    lk_p = PROJECT_ROOT / "manifests" / "speechfake_step5_leakage_audit.json"
+    ms_p = PROJECT_ROOT / "manifests" / "speechfake_step5_missing_provenance.json"
+    rp_p = PROJECT_ROOT / "configs" / "speechfake_reproducibility.json"
+    for p in (tr_p, vb_p, vu_p, mp_p, rep_p, lk_p, ms_p, rp_p):
+        assert p.exists(), f"Missing {p}"
+
+    tr = pd.read_csv(tr_p, keep_default_na=False)
+    vb = pd.read_csv(vb_p, keep_default_na=False)
+    vu = pd.read_csv(vu_p, keep_default_na=False)
+    mp = pd.read_csv(mp_p, keep_default_na=False)
+    lk = json.loads(lk_p.read_text(encoding="utf-8"))
+    frep = json.loads(rep_p.read_text(encoding="utf-8"))
+
+    assert len(tr) == 24426 and (tr["label"] == "real").sum() == 12213 and (tr["label"] == "fake").sum() == 12213
+    assert len(vb) == 11536 and (vb["label"] == "real").sum() == 5768 and (vb["label"] == "fake").sum() == 5768
+    assert len(vu) == 16474 and (vu["label"] == "real").sum() == 9574 and (vu["label"] == "fake").sum() == 6900
+    assert len(mp) == 40000
+    assert int(mp["extracted_window_count"].sum()) == 53450
+    assert int(mp["balanced_window_count"].sum()) == 35962
+    assert int(mp["excluded_entry_count"].sum()) == 6349
+    assert (mp["mapping_status"] == "unaccounted").sum() == 0
+
+    assert set(vb["window_id"]).issubset(set(vu["window_id"]))
+    assert (tr["generator"] == "FireRedTTS").sum() == 0
+    assert (vb["generator"] == "FireRedTTS").sum() == 841
+    assert (vu["generator"] == "FireRedTTS").sum() == 953
+    assert (tr["generator"] == "SeedVC").sum() == 1099
+    assert (vu["generator"] == "SeedVC").sum() == 0
+
+    ignore = {"", "unavailable", "none", "singleton", "1", "tmp_cn"}
+    for col in (
+        "split_group_id",
+        "source_clip_id",
+        "true_canonical_utterance_id",
+        "exact_dup_group_id",
+        "near_duplicate_group_id",
+        "real_nv_speaker_id",
+        "vc_source_speaker_id",
+    ):
+        assert len((set(tr[col]) - ignore) & (set(vu[col]) - ignore)) == 0, f"Step 5 cross-split leak in {col}"
+
+    assert lk["overall_status"] == "PASS"
+    assert all(c["status"] == "PASS" for c in lk["checks"].values())
+    assert len(frep["tier2_metadata_clarification"]["fields"]) == 6
+    assert frep["stage3_shortcut_audit_summary"]["mitigation_audio_changes_applied"] is False

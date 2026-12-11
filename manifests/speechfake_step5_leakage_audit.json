@@ -1,0 +1,272 @@
+{
+  "audit": "Overall Stage 4 / Step 5 Independent Leakage and Integrity Audit",
+  "overall_status": "PASS",
+  "checks": {
+    "1_source_level_split_disjointness": {
+      "status": "PASS",
+      "overlap_count": 0,
+      "sample": []
+    },
+    "2_atomic_group_split_disjointness": {
+      "status": "PASS",
+      "overlap_count": 0,
+      "sample": [],
+      "recomputed_groups": 21934,
+      "recomputed_max_group_size": 168
+    },
+    "3_canonical_utterance_disjointness": {
+      "status": "PASS",
+      "overlap_count": 0,
+      "sample": []
+    },
+    "4_edg_exact_dup_disjointness": {
+      "status": "PASS",
+      "overlap_count": 0,
+      "sample": []
+    },
+    "5_ndg_near_dup_disjointness": {
+      "status": "PASS",
+      "overlap_count": 0,
+      "sample": []
+    },
+    "6_real_nv_speaker_disjointness_where_available": {
+      "status": "PASS",
+      "overlap_count": 0,
+      "sample": [],
+      "caveat": "Applies to LibriTTS/VCTK REAL + NV; 14,000 CommonVoice REAL clips have unavailable speaker IDs."
+    },
+    "7_vc_source_speaker_disjointness_where_available": {
+      "status": "PASS",
+      "overlap_count": 0,
+      "sample": [],
+      "caveat": "Applies to 3,995 dual-identity VC clips; 666 SeedVC CommonVoice source speaker IDs are unavailable."
+    },
+    "8_fireredtts_entirely_in_validation": {
+      "status": "PASS",
+      "train_windows": 0,
+      "val_balanced_windows": 841,
+      "val_unbalanced_windows": 953,
+      "source_clips_val": 667
+    },
+    "9_seedvc_atomic_with_linked_commonvoice": {
+      "status": "PASS",
+      "train_seedvc_windows": 1099,
+      "val_seedvc_windows": 0,
+      "linked_commonvoice_source_splits": {
+        "train": 170
+      }
+    },
+    "10_window_inherits_parent_split_and_group": {
+      "status": "PASS"
+    },
+    "11_every_window_valid_source_mapping": {
+      "status": "PASS",
+      "missing_parents": 0
+    },
+    "12_balanced_val_strict_subset_of_unbalanced_val": {
+      "status": "PASS",
+      "val_balanced": 11536,
+      "val_unbalanced": 16474
+    },
+    "13_all_manifest_counts_reconcile": {
+      "status": "PASS",
+      "step5_train": 24426,
+      "step5_val_balanced": 11536,
+      "step5_val_unbalanced": 16474,
+      "step5_source_map": 40000
+    },
+    "14_audio_unmodified_and_headers_valid": {
+      "status": "PASS",
+      "raw_40k_files": 40000,
+      "step1_qc_files": 40000,
+      "step3b_windows_files": 53450,
+      "frozen_manifest_bad_headers": 0
+    }
+  },
+  "non_bridging_overlap_monitoring": {
+    "vc_target_speaker_overlap_across_splits": {
+      "unique_vc_target_speakers": 29,
+      "per_target_windows_train_bal_and_val_unbal": [
+        {
+          "vc_target_speaker_id": "LT0103",
+          "train_balanced_windows": 1225,
+          "val_balanced_windows": 79,
+          "val_unbalanced_windows": 95
+        },
+        {
+          "vc_target_speaker_id": "LT1034",
+          "train_balanced_windows": 94,
+          "val_balanced_windows": 67,
+          "val_unbalanced_windows": 82
+        },
+        {
+          "vc_target_speaker_id": "LT1040",
+          "train_balanced_windows": 71,
+          "val_balanced_windows": 39,
+          "val_unbalanced_windows": 44
+        },
+        {
+          "vc_target_speaker_id": "LT1069",
+          "train_balanced_windows": 122,
+          "val_balanced_windows": 57,
+          "val_unbalanced_windows": 63
+        },
+        {
+          "vc_target_speaker_id": "LT1098",
+          "train_balanced_windows": 145,
+          "val_balanced_windows": 71,
+          "val_unbalanced_windows": 95
+        },
+        {
+          "vc_target_speaker_id": "LT1116",
+          "train_balanced_windows": 140,
+          "val_balanced_windows": 76,
+          "val_unbalanced_windows": 94
+        },
+        {
+          "vc_target_speaker_id": "LT1183",
+          "train_balanced_windows": 150,
+          "val_balanced_windows": 70,
+          "val_unbalanced_windows": 85
+        },
+        {
+          "vc_target_speaker_id": "LT1235",
+          "train_balanced_windows": 113,
+          "val_balanced_windows": 86,
+          "val_unbalanced_windows": 100
+        },
+        {
+          "vc_target_speaker_id": "LT1334",
+          "train_balanced_windows": 113,
+          "val_balanced_windows": 62,
+          "val_unbalanced_windows": 81
+        },
+        {
+          "vc_target_speaker_id": "LT1355",
+          "train_balanced_windows": 99,
+          "val_balanced_windows": 75,
+          "val_unbalanced_windows": 96
+        },
+        {
+          "vc_target_speaker_id": "LT1502",
+          "train_balanced_windows": 84,
+          "val_balanced_windows": 41,
+          "val_unbalanced_windows": 50
+        },
+        {
+          "vc_target_speaker_id": "VC0228",
+          "train_balanced_windows": 36,
+          "val_balanced_windows": 32,
+          "val_unbalanced_windows": 37
+        },
+        {
+          "vc_target_speaker_id": "VC0229",
+          "train_balanced_windows": 70,
+          "val_balanced_windows": 69,
+          "val_unbalanced_windows": 91
+        },
+        {
+          "vc_target_speaker_id": "VC0230",
+          "train_balanced_windows": 37,
+          "val_balanced_windows": 44,
+          "val_unbalanced_windows": 49
+        },
+        {
+          "vc_target_speaker_id": "VC0231",
+          "train_balanced_windows": 31,
+          "val_balanced_windows": 52,
+          "val_unbalanced_windows": 64
+        },
+        {
+          "vc_target_speaker_id": "VC0232",
+          "train_balanced_windows": 36,
+          "val_balanced_windows": 45,
+          "val_unbalanced_windows": 50
+        },
+        {
+          "vc_target_speaker_id": "VC0233",
+          "train_balanced_windows": 38,
+          "val_balanced_windows": 34,
+          "val_unbalanced_windows": 39
+        },
+        {
+          "vc_target_speaker_id": "VC0236",
+          "train_balanced_windows": 83,
+          "val_balanced_windows": 96,
+          "val_unbalanced_windows": 115
+        },
+        {
+          "vc_target_speaker_id": "VC0238",
+          "train_balanced_windows": 28,
+          "val_balanced_windows": 14,
+          "val_unbalanced_windows": 18
+        },
+        {
+          "vc_target_speaker_id": "VC0239",
+          "train_balanced_windows": 135,
+          "val_balanced_windows": 123,
+          "val_unbalanced_windows": 158
+        },
+        {
+          "vc_target_speaker_id": "VC0240",
+          "train_balanced_windows": 79,
+          "val_balanced_windows": 111,
+          "val_unbalanced_windows": 132
+        },
+        {
+          "vc_target_speaker_id": "VC0241",
+          "train_balanced_windows": 47,
+          "val_balanced_windows": 35,
+          "val_unbalanced_windows": 50
+        },
+        {
+          "vc_target_speaker_id": "VC0243",
+          "train_balanced_windows": 42,
+          "val_balanced_windows": 30,
+          "val_unbalanced_windows": 36
+        },
+        {
+          "vc_target_speaker_id": "VC0244",
+          "train_balanced_windows": 67,
+          "val_balanced_windows": 68,
+          "val_unbalanced_windows": 83
+        },
+        {
+          "vc_target_speaker_id": "VC0245",
+          "train_balanced_windows": 14,
+          "val_balanced_windows": 12,
+          "val_unbalanced_windows": 16
+        },
+        {
+          "vc_target_speaker_id": "VC0254",
+          "train_balanced_windows": 26,
+          "val_balanced_windows": 31,
+          "val_unbalanced_windows": 41
+        },
+        {
+          "vc_target_speaker_id": "VC0258",
+          "train_balanced_windows": 37,
+          "val_balanced_windows": 39,
+          "val_unbalanced_windows": 43
+        },
+        {
+          "vc_target_speaker_id": "VC0259",
+          "train_balanced_windows": 39,
+          "val_balanced_windows": 30,
+          "val_unbalanced_windows": 34
+        },
+        {
+          "vc_target_speaker_id": "VC0273",
+          "train_balanced_windows": 30,
+          "val_balanced_windows": 37,
+          "val_unbalanced_windows": 41
+        }
+      ]
+    },
+    "tts_text_origin_speaker_id_monitoring": {
+      "unique_tts_text_origin_speakers_total": 509,
+      "train_windows_with_tts_text_origin": 6546,
+      "val_unbalanced_windows_with_tts_text_origin": 1937
+    }
+  }
+}

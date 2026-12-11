@@ -1,0 +1,65 @@
+{
+  "report": "Overall Stage 4 / Step 5 Missing and Ambiguous Provenance Documentation",
+  "explicit_honesty_statement": "Speaker-level disjointness is guaranteed ONLY where reliable human speaker IDs exist (LibriTTS, VCTK, NV, dual-identity VC sources). Complete speaker separation CANNOT be guaranteed for the 14,000 CommonVoice REAL clips or the 666 SeedVC CommonVoice source utterances.",
+  "commonvoice_real_unavailable_speaker_ids": {
+    "source_clips": 14000,
+    "source_train": 10304,
+    "source_val": 3696,
+    "train_balanced_windows": 9108,
+    "val_balanced_windows": 3425,
+    "val_unbalanced_windows": 6296
+  },
+  "seedvc_unavailable_source_speaker_ids": {
+    "source_clips": 666,
+    "single_target_speaker_limitation": "LT0103 for all 666 clips (100% assigned to train)",
+    "linked_commonvoice_utterances_in_40k": 170,
+    "unlinked_commonvoice_utterances_in_40k": 496,
+    "train_balanced_windows": 1099,
+    "val_windows": 0
+  },
+  "step2_exact_dup_nv_conflict_groups": {
+    "group_count": 8,
+    "source_rows_preserved": 16,
+    "split_distribution": {
+      "val": 10,
+      "train": 6
+    },
+    "cross_split_groups": 0
+  },
+  "nonstandard_filename_anomalies": {
+    "source_rows": [
+      {
+        "source_clip_id": "BD/OpenVoice_VC/VCTK/p240_003/tmp_cn.wav",
+        "split": "train",
+        "split_group_id": "SF_GRP_04429",
+        "generator_type": "VC",
+        "generator": "OpenVoiceTTS",
+        "provenance_anomaly_flag": "vc_nonstandard_source_stem:tmp_cn"
+      },
+      {
+        "source_clip_id": "BD/Tortoise/Voice_emma_LibriTTS_1/1.wav",
+        "split": "train",
+        "split_group_id": "SF_GRP_07006",
+        "generator_type": "TTS",
+        "generator": "Tortoise",
+        "provenance_anomaly_flag": "tts_nonstandard_stem:1"
+      }
+    ],
+    "window_rows": [
+      {
+        "window_id": "SF_W_train_17336_w0",
+        "source_clip_id": "BD/Tortoise/Voice_emma_LibriTTS_1/1.wav",
+        "split": "train",
+        "selected_in_balanced": true,
+        "provenance_anomaly_flag": "tts_nonstandard_stem:1"
+      },
+      {
+        "window_id": "SF_W_train_17336_w1",
+        "source_clip_id": "BD/Tortoise/Voice_emma_LibriTTS_1/1.wav",
+        "split": "train",
+        "selected_in_balanced": true,
+        "provenance_anomaly_flag": "tts_nonstandard_stem:1"
+      }
+    ]
+  }
+}

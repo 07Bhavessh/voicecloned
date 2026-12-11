@@ -1,0 +1,97 @@
+{
+  "project": {
+    "name": "english-voice-clone-detector",
+    "language": "en",
+    "seed": 42,
+    "run_mode": "sample"
+  },
+  "paths": {
+    "raw_data_dir": "C:/VoiceCloningData/raw",
+    "processed_data_dir": "C:/VoiceCloningData/processed",
+    "manifests_dir": "manifests",
+    "logs_dir": "logs"
+  },
+  "audio_standard": {
+    "sample_rate": 16000,
+    "channels": 1,
+    "subtype": "PCM_16",
+    "speechfake_window_seconds": 2.0,
+    "non_overlapping": true,
+    "max_windows_per_clip": 2,
+    "zero_padding": false,
+    "symmetric_trim_dBFS": -50.0,
+    "symmetric_edge_pad_ms": 50,
+    "active_rms_target_dBFS": -23.0,
+    "peak_ceiling_dBFS": -1.0,
+    "shortcut_mitigation_applied_to_audio": false,
+    "pending_controlled_experiments": [
+      "mp3_hf_cutoff_harmonization",
+      "dc_offset_highpass",
+      "cross_dataset_eval"
+    ]
+  },
+  "package_versions": {
+    "sklearn": "1.10.0",
+    "scipy": "1.18.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "soundfile": "0.14.0",
+    "torch": "2.15.0+cpu",
+    "torchaudio": "2.11.1+cpu",
+    "joblib": "1.6.0",
+    "yaml": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "authoritative_input_manifests": {
+    "speechfake_step3a_split_manifest.csv": {
+      "rows": 40000,
+      "sha256": "8a0556f67483496dea973015e3586f61ccb141b126b27a46676ad07e81c66732"
+    },
+    "speechfake_step3b_all_windows_manifest.csv": {
+      "rows": 53450,
+      "sha256": "91ce5ce3eda36709a3f2221c44b2cd1cd197ef19f2f1e895922b553dfe120918"
+    },
+    "speechfake_step3b_balanced_manifest.csv": {
+      "rows": 35962,
+      "sha256": "eb9b4d484a9446909c77beb4e9fff63844c3cb30d135e8b9bde6d8935c42f58d"
+    },
+    "speechfake_step3b_val_unbalanced_manifest.csv": {
+      "rows": 16474,
+      "sha256": "3888c3b7be5364fb234623c6ef62495706661b7908bc94140ddb8f195d9a72f7"
+    },
+    "speechfake_step3b_val_balanced_manifest.csv": {
+      "rows": 11536,
+      "sha256": "42c40d315cba3f9fa943b1d5f5f71383cce66583a92169409a036c1c32699c1d"
+    },
+    "speechfake_step3b_excluded_short.csv": {
+      "rows": 6349,
+      "sha256": "782a67e93bfa9b1b4e03711b709ad4f25f3a3ab6440a74bae1ebc3e2374006c3"
+    },
+    "speechfake_step4_shortcut_features.csv": {
+      "rows": 53450,
+      "sha256": "596255b5aeb4872c63be20eac93cdd7b06084b270a524048ba2f4ee22cf6104a"
+    },
+    "speechfake_step4_predictions.csv": {
+      "rows": 40900,
+      "sha256": "d9982fe66de6042d947cbe1ba4774cea55781ab980120bd0e46adc8f95df2044"
+    }
+  },
+  "frozen_step5_outputs": {
+    "speechfake_step5_train_manifest.csv": {
+      "bytes": 21455410,
+      "sha256": "c3f23df86ed0c9f5397d02211d2856a63a130cdfa21634b4260166e487b76b31"
+    },
+    "speechfake_step5_val_balanced_manifest.csv": {
+      "bytes": 10129862,
+      "sha256": "42c40d315cba3f9fa943b1d5f5f71383cce66583a92169409a036c1c32699c1d"
+    },
+    "speechfake_step5_val_unbalanced_manifest.csv": {
+      "bytes": 14573645,
+      "sha256": "3888c3b7be5364fb234623c6ef62495706661b7908bc94140ddb8f195d9a72f7"
+    },
+    "speechfake_step5_source_to_window_map.csv": {
+      "bytes": 20745100,
+      "sha256": "389691c1115d688f8d2cf9841636d9be96b7b79b50ae45992df7ccd2b8705009"
+    }
+  }
+}
