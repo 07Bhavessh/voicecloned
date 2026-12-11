@@ -32,3 +32,10 @@ huggingface_cache/
 Thumbs.db
 .vscode/
 .idea/
+
+# Allow user-requested evaluation reference clips under resources/real and resources/fake only
+!resources/
+!resources/real/
+!resources/fake/
+!resources/real/*
+!resources/fake/*
